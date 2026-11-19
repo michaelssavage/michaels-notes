@@ -1,0 +1,223 @@
+{
+  "version": "32.7.4",
+  "pages": [
+    {
+      "id": "aM8wJEC_utolr-kjecI_",
+      "name": "Página-1",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-42",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-1",
+          "type": "node",
+          "parent": "1",
+          "label": "LAPTOP"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-2",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-1",
+          "label": "Cursor IDE",
+          "html": "<b style=\"font-size:18px\">Cursor IDE</b><div><br/></div>"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-3",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-2",
+          "label": "Claude Code Extension\n\n- reads AGENTS.md\n- writes & explains code\n- git push & pull to GitHub",
+          "html": "<b style=\"font-size:18px\">Claude Code Extension</b><br><span style=\"font-size:14px\"><br></span><div><span style=\"font-size:14px\">- reads AGENTS.md</span><br><span style=\"font-size:14px\">- writes &amp; explains code</span><br><span style=\"font-size:14px\">- git push &amp; pull to GitHub&nbsp;</span></div><div><span style=\"font-size:14px\"><br></span></div>"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-4",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-1",
+          "label": "Astro project\n\n- AGENTS.md\n- README.md\n- project code\n\n- images",
+          "html": "<b style=\"font-size:18px\">Astro project</b><br><span style=\"font-size:14px\"><br></span><div><span style=\"font-size:14px\">- AGENTS.md</span><div><span style=\"font-size:14px\">- README.md</span></div><div><span style=\"font-size: 14px;\">- project code</span><br></div><div><span style=\"font-size: 14px;\">- images</span></div></div>"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-5",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-1",
+          "label": "Node.js + pnpm\n\npnpm dev runs a local preview",
+          "html": "<b style=\"font-size:18px\">Node.js + pnpm</b><br><span style=\"font-size:14px\"><br></span><div><span style=\"font-size:14px\"><span style=\"color: rgb(153, 0, 0);\"><i>pnpm dev</i></span> runs a local preview</span><br></div>"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-6",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-1",
+          "label": "Git (Version Control)",
+          "html": "<b style=\"font-size:18px\">Git (Version Control)</b>"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-7",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-6",
+          "label": "git commit\n\nsaves a snapshot\nof the local changes",
+          "html": "<b style=\"font-size:16px\">git commit</b><br><span style=\"font-size: 13px;\"><br></span><div><span style=\"font-size: 13px;\">saves a snapshot</span><br><span style=\"font-size: 13px;\">of the local changes</span></div>"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-9",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-6",
+          "label": "git push\n\nsends the local commits\nup to the remote repository",
+          "html": "<b style=\"font-size:16px\">git push</b><br><span style=\"font-size: 13px;\"><br></span><div><span style=\"font-size: 13px;\">sends the local commits</span><br><span style=\"font-size: 13px;\">up to the remote repository</span></div>"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-39",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-6",
+          "label": "SSH key identifies laptop to GitHub",
+          "html": "<font style=\"font-size: 13px;\">SSH key&nbsp;<span style=\"background-color: transparent;\">identifies laptop </span><span style=\"background-color: transparent;\">to&nbsp;</span></font><span style=\"font-size: 13px; background-color: transparent; color: light-dark(rgb(43, 39, 35), rgb(207, 203, 200));\">GitHub</span>"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-20",
+          "type": "edge",
+          "parent": "HROMhKcBRD-wmmInwoTx-6",
+          "source": "HROMhKcBRD-wmmInwoTx-7",
+          "target": "HROMhKcBRD-wmmInwoTx-9"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-29",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-1",
+          "label": "asks Claude \nto commit",
+          "html": "asks Claude&nbsp;<div>to commit</div>"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-26",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-1",
+          "label": "edits files"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-27",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-1",
+          "label": "preview"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-44",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-1"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-10",
+          "type": "node",
+          "parent": "1",
+          "label": "GITHUB"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-11",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-10",
+          "label": "Remote Repository\n\nmain branch",
+          "html": "<b style=\"font-size:18px\">Remote Repository</b><br><span style=\"font-size:14px\"><br></span><div><span style=\"font-size:14px\">main branch</span><div><br></div></div>"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-12",
+          "type": "node",
+          "parent": "1",
+          "label": "CLOUDFLARE"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-13",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-12",
+          "label": "Build\n\n- pnpm build\n- Astro static output\n- built on Node",
+          "html": "<b style=\"font-size:18px\">Build</b><br><span style=\"font-size:14px\"><br></span><div><span style=\"font-size:14px\">- pnpm build</span></div><div><span style=\"font-size: 14px;\">- Astro static output</span></div><div><span style=\"font-size: 14px;\">- built on Node</span></div>"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-14",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-12",
+          "label": "Workers\n\n- serves the static\nassets + SSL",
+          "html": "<b style=\"font-size:18px\">Workers</b><br><span style=\"font-size:14px\"><br></span><div><span style=\"font-size:14px\">- serves the static</span><br><span style=\"font-size:14px\">assets + SSL</span></div>"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-15",
+          "type": "node",
+          "parent": "HROMhKcBRD-wmmInwoTx-12",
+          "label": "Production\n- meganmoylan.com\n- live for everyone",
+          "html": "<b style=\"font-size:18px\">Production</b><br><span style=\"font-size:14px\">- meganmoylan.com</span><div><span style=\"font-size: 14px;\">- live for everyone</span><br></div>"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-16",
+          "type": "edge",
+          "parent": "1",
+          "source": "HROMhKcBRD-wmmInwoTx-2",
+          "target": "HROMhKcBRD-wmmInwoTx-4"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-17",
+          "type": "edge",
+          "parent": "1",
+          "source": "HROMhKcBRD-wmmInwoTx-4",
+          "target": "HROMhKcBRD-wmmInwoTx-5"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-18",
+          "type": "edge",
+          "parent": "1",
+          "source": "HROMhKcBRD-wmmInwoTx-5",
+          "target": "HROMhKcBRD-wmmInwoTx-2"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-19",
+          "type": "edge",
+          "parent": "1",
+          "source": "HROMhKcBRD-wmmInwoTx-2",
+          "target": "HROMhKcBRD-wmmInwoTx-6"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-22",
+          "type": "edge",
+          "parent": "1",
+          "source": "HROMhKcBRD-wmmInwoTx-9",
+          "target": "HROMhKcBRD-wmmInwoTx-11"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-23",
+          "type": "edge",
+          "parent": "1",
+          "source": "HROMhKcBRD-wmmInwoTx-10",
+          "target": "HROMhKcBRD-wmmInwoTx-13"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-24",
+          "type": "edge",
+          "parent": "1",
+          "source": "HROMhKcBRD-wmmInwoTx-13",
+          "target": "HROMhKcBRD-wmmInwoTx-14"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-25",
+          "type": "edge",
+          "parent": "1",
+          "source": "HROMhKcBRD-wmmInwoTx-14",
+          "target": "HROMhKcBRD-wmmInwoTx-15"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-30",
+          "type": "node",
+          "parent": "1",
+          "label": "git push \nover SSH",
+          "html": "git push&nbsp;<div>over SSH</div>"
+        },
+        {
+          "id": "HROMhKcBRD-wmmInwoTx-31",
+          "type": "node",
+          "parent": "1",
+          "label": "automatic\nprocess on new\ncode changes",
+          "html": "automatic<div>process on new</div><div>code changes</div>"
+        }
+      ]
+    }
+  ]
+}
