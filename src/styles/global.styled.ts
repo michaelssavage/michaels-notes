@@ -130,7 +130,9 @@ export const globalStyles = css`
     font-size: 1.2rem;
     width: 100%;
     margin: 0.5rem 0;
-    background-color: var(--color-yellow200);
+    font-weight: 500;
+    border-radius: 6px;
+    background-color: var(--color-white);
 
     > p {
       margin: 0;
@@ -140,7 +142,7 @@ export const globalStyles = css`
   .simple-card {
     padding: 1rem;
     margin-bottom: 1rem;
-    box-shadow: var(--color-blue200) 5px 5px;
+    box-shadow: var(--color-black) 5px 5px;
     background-color: var(--color-blue50);
   }
 
