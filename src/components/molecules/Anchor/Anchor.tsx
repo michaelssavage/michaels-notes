@@ -1,6 +1,6 @@
 import type { SerializedStyles } from "@emotion/react";
 import { memo, type ReactElement } from "react";
-import { LinkStyle } from "./Anchor.styled";
+import { LinkStyle } from "./anchor.styled";
 
 export type AnchorVariants =
   | "button"

@@ -1,8 +1,8 @@
-import type { IBlog, IReview } from "@/types/Post";
+import type { IBlog, IReview } from "@/types/post";
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "storybook/test";
-import Post from "./Post";
-import PostSkeleton from "./PostSkeleton";
+import Post from "./post";
+import PostSkeleton from "./post-skeleton";
 
 const blog: IBlog = {
   slug: "concurrency-and-parallelism",

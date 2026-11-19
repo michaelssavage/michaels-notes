@@ -1,6 +1,6 @@
-import { AudioStreamer } from "@/components/atoms/AudioStreamer/AudioStreamer";
-import { Group } from "@/components/atoms/Group";
-import { Anchor } from "@/components/molecules/Anchor";
+import { AudioStreamer } from "@/components/atoms/audio-streamer/audio-streamer";
+import { Group } from "@/components/atoms/group";
+import { Anchor } from "@/components/molecules/anchor";
 import { Page, Panel } from "@/styles/routes/blog.styled";
 import { css } from "@emotion/react";
 import { createFileRoute } from "@tanstack/react-router";

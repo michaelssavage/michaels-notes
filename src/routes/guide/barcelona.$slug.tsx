@@ -1,11 +1,11 @@
 import { getGuideItem, updateGuideItem } from "@/api/d1/city-guide.api";
-import { Anchor } from "@/components/molecules/Anchor";
-import GuideForm from "@/components/molecules/Guide/GuideForm";
-import { Loading } from "@/components/molecules/Loading";
-import { useAppForm } from "@/context/FormProvider";
+import { Anchor } from "@/components/molecules/anchor";
+import GuideForm from "@/components/molecules/forms/guide-form";
+import { Loading } from "@/components/molecules/loading";
+import { useAppForm } from "@/context/form-provider";
 import { Header, Page, Panel } from "@/styles/routes/blog.styled";
 import { PageSection } from "@/styles/routes/guide.styled";
-import { GuideTableItem } from "@/types/Guide";
+import { GuideTableItem } from "@/types/guide";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";

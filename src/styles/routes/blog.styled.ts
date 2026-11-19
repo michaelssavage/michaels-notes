@@ -1,5 +1,5 @@
-import { ButtonStyled } from "@/components/molecules/Button/Button.styled";
-import { Wrapper } from "@/components/molecules/Picture/Picture.styled";
+import { ButtonStyled } from "@/components/molecules/button/button.styled";
+import { Wrapper } from "@/components/molecules/picture/picture.styled";
 import { slideInAnimation } from "@/styles/abstracts/animations.styled";
 import { Col } from "@/styles/abstracts/layout.styled";
 import { forPhoneOnly, forTabletOnly } from "@/styles/abstracts/mixins.styled";

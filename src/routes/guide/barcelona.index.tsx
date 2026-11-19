@@ -1,14 +1,14 @@
 import { getGuide } from "@/api/d1/city-guide.api";
-import { Group } from "@/components/atoms/Group";
-import { FormLabel } from "@/components/form/FormLabel";
-import { GoogleMapsIcon } from "@/components/icons/GoogleMaps";
-import { SquarePenIcon } from "@/components/icons/SquarePen";
-import { Anchor } from "@/components/molecules/Anchor";
-import { Button } from "@/components/molecules/Button";
-import { Drawer } from "@/components/molecules/Drawer";
-import { GuideMap } from "@/components/molecules/GuideMap/GuideMap";
-import { SearchBox } from "@/components/molecules/SearchBox";
-import GuideLoadingSkeleton from "@/components/molecules/Skeletons/GuideLoadingSkeleton";
+import { Group } from "@/components/atoms/group";
+import { FormLabel } from "@/components/form/form-label";
+import { GoogleMapsIcon } from "@/components/icons/google-maps";
+import { SquarePenIcon } from "@/components/icons/square-pen";
+import { Anchor } from "@/components/molecules/anchor";
+import { Button } from "@/components/molecules/button";
+import { Drawer } from "@/components/molecules/drawer";
+import { GuideMap } from "@/components/molecules/guide-map/guide-map";
+import { SearchBox } from "@/components/molecules/search-box";
+import GuideLoadingSkeleton from "@/components/molecules/skeletons/guide-loading-skeleton";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll.hook";
 import { useMatchMedia } from "@/hooks/use-match-media.hook";
 import { shuffleArray } from "@/lib/utils";
@@ -41,7 +41,7 @@ import {
   GuideTag,
   GuideType,
   TAG_META,
-} from "@/types/Guide";
+} from "@/types/guide";
 import { css } from "@emotion/react";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useRouteContext } from "@tanstack/react-router";

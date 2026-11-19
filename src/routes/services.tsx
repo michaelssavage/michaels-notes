@@ -1,6 +1,6 @@
 import { MailIcon } from "@/components/icons";
-import { Anchor } from "@/components/molecules/Anchor";
-import { Picture } from "@/components/molecules/Picture";
+import { Anchor } from "@/components/molecules/anchor";
+import { Picture } from "@/components/molecules/picture";
 import { AutoTextSize } from "@/lib/auto-text-size";
 import {
   CardGrid,

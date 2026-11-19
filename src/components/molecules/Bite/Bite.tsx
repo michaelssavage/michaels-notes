@@ -1,5 +1,5 @@
-import type { IBite } from "@/types/Post";
-import { BiteItem, Text, Year } from "./Bite.styled";
+import type { IBite } from "@/types/post";
+import { BiteItem, Text, Year } from "./bite.styled";
 
 export const Bite = ({ id, date, description, type }: IBite) => {
   return (

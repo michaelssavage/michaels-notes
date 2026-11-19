@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { TECHNOLOGIES } from "../src/types/Post";
+import { TECHNOLOGIES } from "../src/types/post";
 
 const reactTech = TECHNOLOGIES[0];
 const springBootTech = TECHNOLOGIES[TECHNOLOGIES.length - 1];

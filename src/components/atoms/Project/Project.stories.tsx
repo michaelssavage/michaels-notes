@@ -1,8 +1,8 @@
-import type { IProject } from "@/types/Post";
+import type { IProject } from "@/types/post";
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "storybook/test";
-import { LoadingProject } from "./LoadingProject";
-import { Project } from "./Project";
+import { LoadingProject } from "./loading-project";
+import { Project } from "./project";
 
 const project: IProject = {
   code: "",

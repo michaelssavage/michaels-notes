@@ -5,7 +5,7 @@ import type {
   IPosts,
   IProject,
   IReview,
-} from "@/types/Post";
+} from "@/types/post";
 import { sortById } from "@/lib/utils";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest, setResponseStatus } from "@tanstack/react-start/server";

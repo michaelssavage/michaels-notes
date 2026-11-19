@@ -1,1 +1,1 @@
-export { Letterboxd } from "./Letterboxd";
+export { Letterboxd } from "./letterboxd";

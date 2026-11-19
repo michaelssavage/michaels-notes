@@ -1,6 +1,6 @@
 import { createGift } from "@/api/d1/gifts.api";
-import GiftForm, { defaultGift } from "@/components/molecules/Gift/GiftForm";
-import { useAppForm } from "@/context/FormProvider";
+import GiftForm, { defaultGift } from "@/components/molecules/forms/gift-form";
+import { useAppForm } from "@/context/form-provider";
 import { Header, Page, Panel } from "@/styles/routes/blog.styled";
 import { PageSection } from "@/styles/routes/guide.styled";
 import { useQueryClient } from "@tanstack/react-query";

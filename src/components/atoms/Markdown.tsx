@@ -1,26 +1,26 @@
-import { BlockQuote } from "@/components/content/BlockQuote";
-import { H1 } from "@/components/content/H1";
-import { H2 } from "@/components/content/H2";
-import { H3 } from "@/components/content/H3";
-import { InlineCode } from "@/components/content/InlineCode";
-import { OrderedList } from "@/components/content/OrderedList";
-import { Paragraph } from "@/components/content/Paragraph";
-import { Pre } from "@/components/content/Pre";
-import { Table, Tbody, Td, Th, Thead, Tr } from "@/components/content/Table";
-import { UnorderedList } from "@/components/content/UnorderedList";
-import { Anchor } from "@/components/molecules/Anchor";
-import { FillInTheBlank } from "@/components/molecules/FillTheBlank/FillTheBlank";
-import { Picture } from "@/components/molecules/Picture";
-import { TranslateTheSentence } from "@/components/molecules/TranslateTheSentence";
-import { CurrentPlay } from "@/components/spotify/CurrentPlay/CurrentPlay";
+import { BlockQuote } from "@/components/content/block-quote";
+import { H1 } from "@/components/content/h1";
+import { H2 } from "@/components/content/h2";
+import { H3 } from "@/components/content/h3";
+import { InlineCode } from "@/components/content/inline-code";
+import { OrderedList } from "@/components/content/ordered-list";
+import { Paragraph } from "@/components/content/paragraph";
+import { Pre } from "@/components/content/pre";
+import { Table, Tbody, Td, Th, Thead, Tr } from "@/components/content/table";
+import { UnorderedList } from "@/components/content/unordered-list";
+import { Anchor } from "@/components/molecules/anchor";
+import { FillInTheBlank } from "@/components/molecules/fill-the-blank/fill-the-blank";
+import { Picture } from "@/components/molecules/picture";
+import { TranslateTheSentence } from "@/components/molecules/translate-the-sentence";
+import { CurrentPlay } from "@/components/spotify-current-play/current-play";
 import { ImgPositioner } from "@/styles/routes/blog.styled";
 import { MDXProvider, useMDXComponents } from "@mdx-js/react";
 import { getMDXComponent } from "mdx-bundler/client";
 import { useMemo } from "react";
-import { Board } from "./Board";
-import { Floating } from "./Floating";
-import { Group } from "./Group";
-import { Player } from "./Player";
+import { Board } from "./board";
+import { Floating } from "./floating";
+import { Group } from "./group";
+import { Player } from "./player";
 
 const MDX_GLOBAL_CONFIG = {
   MdxJsReact: {

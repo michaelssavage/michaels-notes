@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Floating } from "./Floating";
-import { BasicContent } from "./Floating.styled";
+import { Floating } from "./floating";
+import { BasicContent } from "./floating.styled";
 
 const meta: Meta<typeof Floating> = {
   title: "Molecules/Overlays",

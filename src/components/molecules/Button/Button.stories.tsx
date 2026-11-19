@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { PlayIcon } from "../../icons";
-import { Button } from "./Button";
+import { Button } from "./button";
 
 type Story = StoryObj<typeof Button>;
 

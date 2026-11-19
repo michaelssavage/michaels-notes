@@ -1,11 +1,11 @@
-import { Group } from "@/components/atoms/Group";
+import { Group } from "@/components/atoms/group";
 import { ArrowBackIcon } from "@/components/icons";
-import { Anchor } from "@/components/molecules/Anchor";
+import { Anchor } from "@/components/molecules/anchor";
 import { useClickOutside } from "@/hooks/use-click-outside.hook";
 import { animated, useTransition } from "@react-spring/web";
 import { useHydrated } from "@tanstack/react-router";
 import { useRef } from "react";
-import { MenuContainer, Sidebar } from "./Menu.styled";
+import { MenuContainer, Sidebar } from "./menu.styled";
 
 interface Picked {
   slug: string;

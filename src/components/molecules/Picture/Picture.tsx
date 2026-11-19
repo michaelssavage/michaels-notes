@@ -1,6 +1,6 @@
 import type { SerializedStyles } from "@emotion/react";
 import type { MouseEvent } from "react";
-import { ImageStyle, NotFound, Wrapper } from "./Picture.styled";
+import { ImageStyle, NotFound, Wrapper } from "./picture.styled";
 
 interface Props {
   src: string;

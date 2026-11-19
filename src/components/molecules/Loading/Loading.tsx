@@ -1,4 +1,4 @@
-import { Container, Dot } from "./Loading.styled";
+import { Container, Dot } from "./loading.styled";
 
 const DOTS = [0, 1, 2];
 

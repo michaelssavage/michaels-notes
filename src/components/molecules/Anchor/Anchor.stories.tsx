@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { SpotifyIcon } from "../../icons";
-import { Anchor } from "./Anchor";
+import { Anchor } from "./anchor";
 
 const meta: Meta<typeof Anchor> = {
   title: "Molecules/Anchor",

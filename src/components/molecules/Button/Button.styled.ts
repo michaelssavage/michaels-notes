@@ -1,7 +1,7 @@
 import { getContrastYIQ } from "@/lib/colors";
 import { css, type SerializedStyles } from "@emotion/react";
 import styled from "@emotion/styled";
-import type { ButtonVariants } from "./Button";
+import type { ButtonVariants } from "./button";
 
 interface IStyle {
   variant?: ButtonVariants;

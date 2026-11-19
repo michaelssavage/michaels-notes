@@ -1,4 +1,4 @@
-import { GUIDE_TAGS, GUIDE_TYPES, GuideTableItem } from "@/types/Guide";
+import { GUIDE_TAGS, GUIDE_TYPES, GuideTableItem } from "@/types/guide";
 
 /**
  * No longer used locally.

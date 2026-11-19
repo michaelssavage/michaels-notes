@@ -1,4 +1,4 @@
-import { GiftCategory } from "@/types/Gift";
+import { GiftCategory } from "@/types/gift";
 
 type Website = {
   name: string;

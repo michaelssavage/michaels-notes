@@ -1,6 +1,6 @@
-import type { IBite } from "@/types/Post";
+import type { IBite } from "@/types/post";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Bite } from ".";
+import { Bite } from "./";
 
 const meta: Meta<typeof Bite> = {
   title: "Molecules/Bite",

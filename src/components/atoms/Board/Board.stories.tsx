@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Board as BoardComponent } from "./Board";
+import { Board as BoardComponent } from "./board";
 
 const meta: Meta<typeof BoardComponent> = {
   title: "Atoms",

@@ -1,4 +1,4 @@
-import { LastFmArtistInfo } from "@/types/Lastfm";
+import { LastFmArtistInfo } from "@/types/lastfm";
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseStatus } from "@tanstack/react-start/server";
 import { env } from "cloudflare:workers";

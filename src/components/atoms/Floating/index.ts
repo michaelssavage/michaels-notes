@@ -1,1 +1,1 @@
-export { Floating } from "./Floating";
+export { Floating } from "./floating";

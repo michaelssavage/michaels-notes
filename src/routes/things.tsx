@@ -1,5 +1,5 @@
-import { Player } from "@/components/atoms/Player";
-import { Anchor } from "@/components/molecules/Anchor";
+import { Player } from "@/components/atoms/player";
+import { Anchor } from "@/components/molecules/anchor";
 import { forPhoneOnly } from "@/styles/abstracts/mixins.styled";
 import { Heading, Page } from "@/styles/routes/blog.styled";
 import { MiscContainer, PostList } from "@/styles/routes/routes.styled";

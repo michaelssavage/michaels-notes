@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Picture } from "./Picture";
+import { Picture } from "./picture";
 
 const meta: Meta<typeof Picture> = {
   title: "Molecules/Picture",

@@ -1,11 +1,11 @@
-import { ErrorBoundary } from "@/components/atoms/ErrorBoundary";
-import { Group } from "@/components/atoms/Group";
-import { SectionInView } from "@/components/atoms/SectionInView";
-import { Anchor } from "@/components/molecules/Anchor";
-import { Letterboxd } from "@/components/molecules/Letterboxd";
-import { Picture } from "@/components/molecules/Picture";
-import { CurrentPlay } from "@/components/spotify/CurrentPlay/CurrentPlay";
-import TopTracks from "@/components/spotify/TopTracks/TopTracks";
+import { ErrorBoundary } from "@/components/atoms/error-boundary";
+import { Group } from "@/components/atoms/group";
+import { SectionInView } from "@/components/atoms/section-in-view";
+import { Anchor } from "@/components/molecules/anchor";
+import { Letterboxd } from "@/components/molecules/letterboxd";
+import { Picture } from "@/components/molecules/picture";
+import { CurrentPlay } from "@/components/spotify-current-play/current-play";
+import TopTracks from "@/components/spotify-top-tracks/top-tracks";
 import {
   breakpoint,
   Content,

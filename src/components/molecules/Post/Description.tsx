@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, useState } from "react";
-import { DescriptionText, DescriptionWrapper } from "./Post.styled";
+import { DescriptionText, DescriptionWrapper } from "./post.styled";
 
 interface IDesc {
   description: string;

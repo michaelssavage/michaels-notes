@@ -1,4 +1,4 @@
-import type { AnchorVariants } from "@/components/molecules/Anchor/Anchor";
+import type { AnchorVariants } from "@/components/molecules/anchor/anchor";
 import { forPhoneOnly } from "@/styles/abstracts/mixins.styled";
 import { underlineStyles } from "@/styles/global.styled";
 import { type CSSObject, css } from "@emotion/react";

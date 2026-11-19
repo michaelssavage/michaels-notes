@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "storybook/test";
-import { Loading as LoadingComponent } from "./Loading";
+import { Loading as LoadingComponent } from "./loading";
 
 const meta: Meta<typeof LoadingComponent> = {
   title: "Molecules/Loading",

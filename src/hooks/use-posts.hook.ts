@@ -1,5 +1,5 @@
 import { getBites, getBlogs, getProjects, getReviews } from "@/api/posts.api";
-import type { IBite, IBlog, IProject, IReview } from "@/types/Post";
+import type { IBite, IBlog, IProject, IReview } from "@/types/post";
 import { QueryFunction, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 

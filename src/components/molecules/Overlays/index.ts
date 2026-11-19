@@ -1,2 +1,2 @@
-export { Tooltip, TooltipContent, TooltipTrigger } from "./Tooltip";
-export { Popover, PopoverContent, PopoverTrigger } from "./Popover";
+export { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
+export { Popover, PopoverContent, PopoverTrigger } from "./popover";

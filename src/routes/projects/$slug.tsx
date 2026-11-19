@@ -1,12 +1,12 @@
 import { getViews, recordView } from "@/api/d1/views.api";
 import { getFullPost } from "@/api/posts.api";
-import { Group } from "@/components/atoms/Group";
-import { Markdown } from "@/components/atoms/Markdown";
+import { Group } from "@/components/atoms/group";
+import { Markdown } from "@/components/atoms/markdown";
 import { EyeIcon, GithubIcon } from "@/components/icons";
-import { Anchor } from "@/components/molecules/Anchor";
-import { applyButtonColors } from "@/components/molecules/Button/Button.styled";
-import { Loading } from "@/components/molecules/Loading";
-import { Menu } from "@/components/molecules/Menu/Menu";
+import { Anchor } from "@/components/molecules/anchor";
+import { applyButtonColors } from "@/components/molecules/button/button.styled";
+import { Loading } from "@/components/molecules/loading";
+import { Menu } from "@/components/molecules/menu/menu";
 import { usePosts } from "@/hooks/use-posts.hook";
 import { joinTags } from "@/lib/utils";
 import { Article } from "@/styles/routes/blog.styled";
@@ -14,7 +14,7 @@ import { Content, Tags, Title } from "@/styles/routes/projects.styled";
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import "highlight.js/styles/monokai.css";
 import { Suspense, useEffect, useState } from "react";
-import type { IProject } from "../../types/Post";
+import type { IProject } from "../../types/post";
 
 const title = "Projects | Michael Savage";
 const description =

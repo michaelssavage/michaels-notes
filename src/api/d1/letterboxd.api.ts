@@ -1,6 +1,6 @@
 import { requireAdmin } from "@/api/auth/require-admin";
 import { executeBatch, queryAll } from "@/api/d1/api";
-import { type IMovie } from "@/types/Movie";
+import { type IMovie } from "@/types/movie";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 

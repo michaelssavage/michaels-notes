@@ -1,6 +1,6 @@
 import { requireAdmin } from "@/api/auth/require-admin";
 import { execute, queryAll, queryOne } from "@/api/d1/api";
-import { Gift, GIFT_CATEGORIES } from "@/types/Gift";
+import { Gift, GIFT_CATEGORIES } from "@/types/gift";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 

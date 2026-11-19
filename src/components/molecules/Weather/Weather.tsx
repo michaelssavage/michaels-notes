@@ -1,10 +1,10 @@
 import { getWeather } from "@/api/weather.api";
-import { Group } from "@/components/atoms/Group";
-import { Loading } from "@/components/molecules/Loading";
+import { Group } from "@/components/atoms/group";
+import { Loading } from "@/components/molecules/loading";
 import { useQuery } from "@tanstack/react-query";
 import { useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { SpeechBubble } from "./Weather.styled";
+import { SpeechBubble } from "./weather.styled";
 
 export const Weather = () => {
   const fetchWeather = useServerFn(getWeather);

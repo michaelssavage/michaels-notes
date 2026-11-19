@@ -1,9 +1,9 @@
 import { getMovies, updateMovies } from "@/api/d1/letterboxd.api";
-import { Group } from "@/components/atoms/Group";
-import { SquarePenIcon } from "@/components/icons/SquarePen";
-import { Button as ActionButton } from "@/components/molecules/Button";
-import { Picture } from "@/components/molecules/Picture";
-import { useAppForm } from "@/context/FormProvider";
+import { Group } from "@/components/atoms/group";
+import { SquarePenIcon } from "@/components/icons/square-pen";
+import { Button as ActionButton } from "@/components/molecules/button";
+import { Picture } from "@/components/molecules/picture";
+import { useAppForm } from "@/context/form-provider";
 import {
   Embla,
   EmblaContainer,
@@ -26,8 +26,8 @@ import {
   MovieContainer,
   Text,
   TextColumn,
-} from "./Letterboxd.styled";
-import MoviesForm from "./MoviesForm";
+} from "./letterboxd.styled";
+import MoviesForm from "./movies-form";
 
 export const Letterboxd = () => {
   const fetchMovies = useServerFn(getMovies);

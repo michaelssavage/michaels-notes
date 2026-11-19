@@ -9,7 +9,7 @@ import {
   ProjectTitle,
   TechTrack,
 } from "@/styles/routes/projects.styled";
-import type { IProject } from "@/types/Post";
+import type { IProject } from "@/types/post";
 import { useMemo } from "react";
 
 interface Props {

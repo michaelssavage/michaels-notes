@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
-import { Toggle } from "./Toggle";
+import { Toggle } from "./toggle";
 
 const meta: Meta<typeof Toggle> = {
   title: "Atoms/Toggle",

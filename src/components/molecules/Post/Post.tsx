@@ -1,7 +1,7 @@
 import { DraftBadge } from "@/styles/routes/projects.styled";
-import type { IBlog, IReview } from "@/types/Post";
+import type { IBlog, IReview } from "@/types/post";
 import { useState } from "react";
-import { Description } from "./Description";
+import { Description } from "./description";
 import {
   Card,
   CardInfo,
@@ -10,7 +10,7 @@ import {
   PostType,
   Title,
   Views,
-} from "./Post.styled";
+} from "./post.styled";
 
 const Post = ({
   title,

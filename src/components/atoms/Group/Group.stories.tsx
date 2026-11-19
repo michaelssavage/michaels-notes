@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Group as GroupComponent } from "./Group";
+import { Group as GroupComponent } from "./group";
 
 const meta: Meta<typeof GroupComponent> = {
   title: "Atoms/Group",

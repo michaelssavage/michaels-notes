@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ClockContainer, Separator, TimeUnit } from "./Countdown.styled";
+import { ClockContainer, Separator, TimeUnit } from "./countdown.styled";
 
 interface TimeLeft {
   days: number;

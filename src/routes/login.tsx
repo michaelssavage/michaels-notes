@@ -1,5 +1,5 @@
-import { TextInput } from "@/components/form/TextInput";
-import { Button } from "@/components/molecules/Button";
+import { TextInput } from "@/components/form/text-input";
+import { Button } from "@/components/molecules/button";
 import { Page, Panel } from "@/styles/routes/blog.styled";
 import styled from "@emotion/styled";
 import { useMutation } from "@tanstack/react-query";

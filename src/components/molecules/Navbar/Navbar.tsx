@@ -1,13 +1,13 @@
 import { logoutFn } from "@/api/auth/logout.api";
-import { MenuIcon } from "@/components/icons/Menu";
-import { UserIcon } from "@/components/icons/User";
-import { XIcon } from "@/components/icons/X";
-import { Button } from "@/components/molecules/Button";
+import { MenuIcon } from "@/components/icons/menu";
+import { UserIcon } from "@/components/icons/user";
+import { XIcon } from "@/components/icons/x";
+import { Button } from "@/components/molecules/button";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/molecules/Overlays";
+} from "@/components/molecules/overlays";
 import {
   Link,
   useLoaderData,
@@ -28,7 +28,7 @@ import {
   MobileStyledLink,
   NavCount,
   StyledLink,
-} from "./Navbar.styled";
+} from "./navbar.styled";
 
 interface NavItem {
   to: string;

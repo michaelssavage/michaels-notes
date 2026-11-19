@@ -1,8 +1,8 @@
 import { getGifts } from "@/api/d1/gifts.api";
-import { Group } from "@/components/atoms/Group";
-import { FormSelect } from "@/components/form/molecules/FormSelect";
-import { SquarePenIcon } from "@/components/icons/SquarePen";
-import { Anchor } from "@/components/molecules/Anchor";
+import { Group } from "@/components/atoms/group";
+import { FormSelect } from "@/components/form/molecules/form-select";
+import { SquarePenIcon } from "@/components/icons/square-pen";
+import { Anchor } from "@/components/molecules/anchor";
 import { websites } from "@/content/gifts/ideas";
 import { shuffleArray } from "@/lib/utils";
 import { MovieInfo, Page, Panel } from "@/styles/routes/blog.styled";
@@ -17,7 +17,7 @@ import {
   SelectsItems,
   WebsitesList,
 } from "@/styles/routes/gifts.styled";
-import { Gift, GiftCategory, giftCategoryOptions } from "@/types/Gift";
+import { Gift, GiftCategory, giftCategoryOptions } from "@/types/gift";
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { createFileRoute, useRouteContext } from "@tanstack/react-router";
 import { useMemo, useState } from "react";

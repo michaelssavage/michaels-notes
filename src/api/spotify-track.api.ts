@@ -3,7 +3,7 @@ import type {
   IPlayTrack,
   IPlayTrackResponse,
   IRecentTrackResponse,
-} from "@/types/Spotify";
+} from "@/types/spotify";
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseStatus } from "@tanstack/react-start/server";
 

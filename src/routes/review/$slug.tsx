@@ -1,11 +1,11 @@
 import { getViews, recordView } from "@/api/d1/views.api";
 import { getFullPost } from "@/api/posts.api";
-import { Group } from "@/components/atoms/Group";
-import { Markdown } from "@/components/atoms/Markdown";
+import { Group } from "@/components/atoms/group";
+import { Markdown } from "@/components/atoms/markdown";
 import { EyeIcon } from "@/components/icons";
-import { Anchor } from "@/components/molecules/Anchor";
-import { Loading } from "@/components/molecules/Loading";
-import { Menu } from "@/components/molecules/Menu/Menu";
+import { Anchor } from "@/components/molecules/anchor";
+import { Loading } from "@/components/molecules/loading";
+import { Menu } from "@/components/molecules/menu/menu";
 import { usePosts } from "@/hooks/use-posts.hook";
 import {
   Article,
@@ -13,7 +13,7 @@ import {
   Header,
   MovieInfo,
 } from "@/styles/routes/blog.styled";
-import type { IReview } from "@/types/Post";
+import type { IReview } from "@/types/post";
 import { css } from "@emotion/react";
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import "highlight.js/styles/monokai.css";

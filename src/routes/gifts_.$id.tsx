@@ -1,8 +1,8 @@
 import { deleteGift, getGift, updateGift } from "@/api/d1/gifts.api";
-import { Anchor } from "@/components/molecules/Anchor";
-import GiftForm, { defaultGift } from "@/components/molecules/Gift/GiftForm";
-import { Loading } from "@/components/molecules/Loading";
-import { useAppForm } from "@/context/FormProvider";
+import { Anchor } from "@/components/molecules/anchor";
+import GiftForm, { defaultGift } from "@/components/molecules/forms/gift-form";
+import { Loading } from "@/components/molecules/loading";
+import { useAppForm } from "@/context/form-provider";
 import { Header, Page, Panel } from "@/styles/routes/blog.styled";
 import { PageSection } from "@/styles/routes/guide.styled";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";

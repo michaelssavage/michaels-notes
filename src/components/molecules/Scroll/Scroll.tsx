@@ -1,8 +1,8 @@
 import { LeftIcon, RightIcon } from "@/components/icons";
-import { SelectControl } from "@/components/molecules/SelectControl/SelectControl";
-import { TimeRange } from "@/types/Spotify";
+import { SelectControl } from "@/components/molecules/select-control/select-control";
+import { TimeRange } from "@/types/spotify";
 import { type ReactNode, useRef } from "react";
-import { ItemContainer, Navigation, ScrollContainer } from "./Scroll.styled";
+import { ItemContainer, Navigation, ScrollContainer } from "./scroll.styled";
 
 interface Props {
   children: ReactNode;

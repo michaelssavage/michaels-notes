@@ -1,6 +1,6 @@
 import type { SerializedStyles } from "@emotion/react";
 import type { ReactElement } from "react";
-import { ButtonStyled } from "./Button.styled";
+import { ButtonStyled } from "./button.styled";
 
 export type ButtonVariants =
   | "primary"

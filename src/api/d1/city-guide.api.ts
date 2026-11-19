@@ -1,5 +1,5 @@
 import { D1Param, execute, queryAll, queryOne } from "@/api/d1/api";
-import { GUIDE_TAGS, GUIDE_TYPES, GuideTableItem } from "@/types/Guide";
+import { GUIDE_TAGS, GUIDE_TYPES, GuideTableItem } from "@/types/guide";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 

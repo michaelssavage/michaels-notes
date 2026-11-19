@@ -5,7 +5,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/molecules/Overlays";
+} from "@/components/molecules/overlays";
 import type { ReactNode } from "react";
 
 interface IFloating {

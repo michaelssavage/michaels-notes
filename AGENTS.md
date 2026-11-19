@@ -29,3 +29,10 @@ When editing a post, keep his sentences and make the smallest change that fixes 
 - **Projects:** More neutral. An "Overview" paragraph, then "Key Features" as a numbered list with bold lead-ins. They stay brief and factual.
 - **Formatting:** `##` headings (not `###`) that name the topic plainly ("Animations", "Guide", "Conclusion"). Blockquotes for pulled quotes, bold for emphasis in running text, and links through the site's Anchor component.
 - **Avoid:** Polished, symmetrical "writerly" constructions, tidy aphoristic endings, and corporate or marketing phrasing. Typos and loose punctuation in his drafts should be flagged, but his rhythm and word choices should stay as they are.
+
+## Coding style
+
+- Prefer fewer, high-signal tests. Tautological tests are harmful.
+- Avoid Overly Defensive Code. Validate at API/external boundaries; Fix data at the source instead of guarding every usage.
+- Avoid storing state that can be derived from other state — it can drift and become out of sync over time. Compute it instead.
+- File naming: All newly created files must use lowercase kebab-case (e.g., user-profile.tsx, error-boundary.tsx, api-client.ts).

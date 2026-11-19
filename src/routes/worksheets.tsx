@@ -9,15 +9,15 @@ import {
   LANGUAGE_LABELS,
   LanguageSchema,
 } from "@/api/homework.api";
-import { Group } from "@/components/atoms/Group";
-import { Toggle } from "@/components/atoms/Toggle";
-import { TextInput } from "@/components/form/TextInput";
-import { Anchor } from "@/components/molecules/Anchor";
-import { Button } from "@/components/molecules/Button";
-import { FillInTheBlank } from "@/components/molecules/FillTheBlank/FillTheBlank";
-import { splitFillInTheBlankPrompt } from "@/components/molecules/FillTheBlank/fillInTheBlank.util";
-import { TranslateTheSentence } from "@/components/molecules/TranslateTheSentence";
-import { WorksheetSkeleton } from "@/components/molecules/WorksheetSkeleton/WorksheetSkeleton";
+import { Group } from "@/components/atoms/group";
+import { Toggle } from "@/components/atoms/toggle";
+import { TextInput } from "@/components/form/text-input";
+import { Anchor } from "@/components/molecules/anchor";
+import { Button } from "@/components/molecules/button";
+import { FillInTheBlank } from "@/components/molecules/fill-the-blank/fill-the-blank";
+import { splitFillInTheBlankPrompt } from "@/components/molecules/fill-the-blank/fill-the-blank.util";
+import { TranslateTheSentence } from "@/components/molecules/translate-the-sentence";
+import { WorksheetSkeleton } from "@/components/molecules/worksheet-skeleton/worksheet-skeleton";
 import { formatDate } from "@/lib/utils";
 import { Page, Panel } from "@/styles/routes/blog.styled";
 import {

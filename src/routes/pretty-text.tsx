@@ -1,10 +1,10 @@
-import { Group } from "@/components/atoms/Group";
-import { Checkbox } from "@/components/form/Checkbox";
+import { Group } from "@/components/atoms/group";
+import { Checkbox } from "@/components/form/checkbox";
 import { CopyIcon, GithubIcon } from "@/components/icons";
-import { Anchor } from "@/components/molecules/Anchor";
-import { Button } from "@/components/molecules/Button";
-import { buttonWithIconStyles } from "@/components/molecules/Button/Button.styled";
-import { Picture } from "@/components/molecules/Picture";
+import { Anchor } from "@/components/molecules/anchor";
+import { Button } from "@/components/molecules/button";
+import { buttonWithIconStyles } from "@/components/molecules/button/button.styled";
+import { Picture } from "@/components/molecules/picture";
 import { exampleRekordboxText } from "@/lib/utils";
 import { Page, Panel } from "@/styles/routes/blog.styled";
 import {

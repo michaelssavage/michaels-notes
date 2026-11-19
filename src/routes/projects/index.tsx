@@ -1,12 +1,12 @@
 import { getProjects } from "@/api/posts.api";
-import { Group } from "@/components/atoms/Group";
-import { LoadingProject } from "@/components/atoms/Project/LoadingProject";
-import { Project } from "@/components/atoms/Project/Project";
-import { Anchor } from "@/components/molecules/Anchor";
-import { Button } from "@/components/molecules/Button";
+import { Group } from "@/components/atoms/group";
+import { LoadingProject } from "@/components/atoms/project/loading-project";
+import { Project } from "@/components/atoms/project/project";
+import { Anchor } from "@/components/molecules/anchor";
+import { Button } from "@/components/molecules/button";
 import { Page, Panel } from "@/styles/routes/blog.styled";
 import { Header, ProjectList } from "@/styles/routes/projects.styled";
-import { type IProject, type ITechnology, TECHNOLOGIES } from "@/types/Post";
+import { type IProject, type ITechnology, TECHNOLOGIES } from "@/types/post";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";

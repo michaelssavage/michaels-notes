@@ -1,4 +1,4 @@
-import { Picture } from "@/components/molecules/Picture";
+import { Picture } from "@/components/molecules/picture";
 import { shuffleArray } from "@/lib/utils";
 import { Page, Panel } from "@/styles/routes/blog.styled";
 import {

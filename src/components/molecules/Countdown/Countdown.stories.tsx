@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "storybook/test";
-import { Countdown } from "./Countdown";
+import { Countdown } from "./countdown";
 
 const DAY = 1000 * 60 * 60 * 24;
 

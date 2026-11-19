@@ -1,4 +1,4 @@
-import { Icon } from "@/components/atoms/Icon";
+import { Icon } from "@/components/atoms/icon";
 import {
   GithubIcon,
   LinkedInIcon,
@@ -8,7 +8,7 @@ import {
   UserIcon,
 } from "@/components/icons";
 import { lazy, Suspense } from "react";
-import { FooterWrapper, Wrapper } from "./Footer.styled";
+import { FooterWrapper, Wrapper } from "./footer.styled";
 
 const isDevelopment = import.meta.env.DEV;
 

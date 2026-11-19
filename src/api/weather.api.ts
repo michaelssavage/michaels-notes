@@ -1,4 +1,4 @@
-import { IWeather } from "@/types/Weather";
+import { IWeather } from "@/types/weather";
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseStatus } from "@tanstack/react-start/server";
 import { env } from "cloudflare:workers";

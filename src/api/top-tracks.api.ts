@@ -1,5 +1,5 @@
 import { getSpotifyToken } from "@/api/spotify-token.api";
-import { ITopTrack, ITopTrackResponse } from "@/types/Spotify";
+import { ITopTrack, ITopTrackResponse } from "@/types/spotify";
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseStatus } from "@tanstack/react-start/server";
 import { z } from "zod";

@@ -1,5 +1,5 @@
-import { Floating } from "@/components/atoms/Floating";
-import { Anchor } from "@/components/molecules/Anchor";
+import { Floating } from "@/components/atoms/floating";
+import { Anchor } from "@/components/molecules/anchor";
 import { Link } from "@tanstack/react-router";
 import { type ReactElement } from "react";
 
