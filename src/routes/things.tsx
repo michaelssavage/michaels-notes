@@ -146,13 +146,13 @@ const content: ContentItem[] = [
   },
 
   {
-    id: "5-dj-mixes",
-    title: "DJ mixes",
-    link: "/mixes",
+    id: "5-tracks-and-mixes",
+    title: "Music",
+    link: "/music",
     description: (
       <p>
-        DJ mixes streamed from Archive.org, with waveforms generated using
-        wavesurfer.js.
+        A collection of tracks on SoundCloud and DJ mixes streamed from
+        Archive.org, with waveforms generated using wavesurfer.js.
       </p>
     ),
   },

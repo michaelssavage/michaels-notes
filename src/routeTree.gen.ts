@@ -13,7 +13,7 @@ import { Route as WorksheetsRouteImport } from './routes/worksheets'
 import { Route as ThingsRouteImport } from './routes/things'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as PrettyTextRouteImport } from './routes/pretty-text'
-import { Route as MixesRouteImport } from './routes/mixes'
+import { Route as MusicRouteImport } from './routes/music'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as GiftsRouteImport } from './routes/gifts'
 import { Route as DoodlesRouteImport } from './routes/doodles'
@@ -52,9 +52,9 @@ const PrettyTextRoute = PrettyTextRouteImport.update({
   path: '/pretty-text',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MixesRoute = MixesRouteImport.update({
-  id: '/mixes',
-  path: '/mixes',
+const MusicRoute = MusicRouteImport.update({
+  id: '/music',
+  path: '/music',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -149,7 +149,7 @@ export interface FileRoutesByFullPath {
   '/doodles': typeof DoodlesRoute
   '/gifts': typeof GiftsRoute
   '/login': typeof LoginRoute
-  '/mixes': typeof MixesRoute
+  '/music': typeof MusicRoute
   '/pretty-text': typeof PrettyTextRoute
   '/services': typeof ServicesRoute
   '/things': typeof ThingsRoute
@@ -173,7 +173,7 @@ export interface FileRoutesByTo {
   '/doodles': typeof DoodlesRoute
   '/gifts': typeof GiftsRoute
   '/login': typeof LoginRoute
-  '/mixes': typeof MixesRoute
+  '/music': typeof MusicRoute
   '/pretty-text': typeof PrettyTextRoute
   '/services': typeof ServicesRoute
   '/things': typeof ThingsRoute
@@ -198,7 +198,7 @@ export interface FileRoutesById {
   '/doodles': typeof DoodlesRoute
   '/gifts': typeof GiftsRoute
   '/login': typeof LoginRoute
-  '/mixes': typeof MixesRoute
+  '/music': typeof MusicRoute
   '/pretty-text': typeof PrettyTextRoute
   '/services': typeof ServicesRoute
   '/things': typeof ThingsRoute
@@ -224,7 +224,7 @@ export interface FileRouteTypes {
     | '/doodles'
     | '/gifts'
     | '/login'
-    | '/mixes'
+    | '/music'
     | '/pretty-text'
     | '/services'
     | '/things'
@@ -248,7 +248,7 @@ export interface FileRouteTypes {
     | '/doodles'
     | '/gifts'
     | '/login'
-    | '/mixes'
+    | '/music'
     | '/pretty-text'
     | '/services'
     | '/things'
@@ -272,7 +272,7 @@ export interface FileRouteTypes {
     | '/doodles'
     | '/gifts'
     | '/login'
-    | '/mixes'
+    | '/music'
     | '/pretty-text'
     | '/services'
     | '/things'
@@ -297,7 +297,7 @@ export interface RootRouteChildren {
   DoodlesRoute: typeof DoodlesRoute
   GiftsRoute: typeof GiftsRoute
   LoginRoute: typeof LoginRoute
-  MixesRoute: typeof MixesRoute
+  MusicRoute: typeof MusicRoute
   PrettyTextRoute: typeof PrettyTextRoute
   ServicesRoute: typeof ServicesRoute
   ThingsRoute: typeof ThingsRoute
@@ -346,11 +346,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrettyTextRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/mixes': {
-      id: '/mixes'
-      path: '/mixes'
-      fullPath: '/mixes'
-      preLoaderRoute: typeof MixesRouteImport
+    '/music': {
+      id: '/music'
+      path: '/music'
+      fullPath: '/music'
+      preLoaderRoute: typeof MusicRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -481,7 +481,7 @@ const rootRouteChildren: RootRouteChildren = {
   DoodlesRoute: DoodlesRoute,
   GiftsRoute: GiftsRoute,
   LoginRoute: LoginRoute,
-  MixesRoute: MixesRoute,
+  MusicRoute: MusicRoute,
   PrettyTextRoute: PrettyTextRoute,
   ServicesRoute: ServicesRoute,
   ThingsRoute: ThingsRoute,
