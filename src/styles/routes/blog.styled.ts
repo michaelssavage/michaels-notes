@@ -137,13 +137,13 @@ export const MainSection = styled.div`
 `;
 
 export const Article = styled.article<{ height?: string }>`
-  margin: 1rem auto 2rem;
+  margin: 0 auto 2rem;
   width: 50%;
   min-height: ${({ height }) => height};
 
   ${forPhoneOnly(css`
+    margin-top: 8rem;
     width: 90%;
-    margin: 3rem auto 2rem;
   `)}
 `;
 

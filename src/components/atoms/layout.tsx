@@ -9,7 +9,7 @@ const Container = styled.div<{ $noTopSpacing: boolean }>`
   ${({ $noTopSpacing }) =>
     !$noTopSpacing &&
     css`
-      margin-top: 5rem;
+      margin-top: 3rem;
 
       ${forTabletOnly(css`
         margin-top: 6rem;
