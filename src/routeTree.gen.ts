@@ -23,6 +23,8 @@ import { Route as ReviewIndexRouteImport } from './routes/review/index'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 import { Route as GuideIndexRouteImport } from './routes/guide/index'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as WebsitesNewRouteImport } from './routes/websites.new'
+import { Route as WebsitesIdRouteImport } from './routes/websites.$id'
 import { Route as ReviewSlugRouteImport } from './routes/review/$slug'
 import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
 import { Route as GiftsNewRouteImport } from './routes/gifts_.new'
@@ -102,6 +104,16 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/blog/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WebsitesNewRoute = WebsitesNewRouteImport.update({
+  id: '/websites/new',
+  path: '/websites/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebsitesIdRoute = WebsitesIdRouteImport.update({
+  id: '/websites/$id',
+  path: '/websites/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReviewSlugRoute = ReviewSlugRouteImport.update({
   id: '/review/$slug',
   path: '/review/$slug',
@@ -159,6 +171,8 @@ export interface FileRoutesByFullPath {
   '/gifts/new': typeof GiftsNewRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/review/$slug': typeof ReviewSlugRoute
+  '/websites/$id': typeof WebsitesIdRoute
+  '/websites/new': typeof WebsitesNewRoute
   '/blog/': typeof BlogIndexRoute
   '/guide/': typeof GuideIndexRoute
   '/projects/': typeof ProjectsIndexRoute
@@ -183,6 +197,8 @@ export interface FileRoutesByTo {
   '/gifts/new': typeof GiftsNewRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/review/$slug': typeof ReviewSlugRoute
+  '/websites/$id': typeof WebsitesIdRoute
+  '/websites/new': typeof WebsitesNewRoute
   '/blog': typeof BlogIndexRoute
   '/guide': typeof GuideIndexRoute
   '/projects': typeof ProjectsIndexRoute
@@ -208,6 +224,8 @@ export interface FileRoutesById {
   '/gifts_/new': typeof GiftsNewRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/review/$slug': typeof ReviewSlugRoute
+  '/websites/$id': typeof WebsitesIdRoute
+  '/websites/new': typeof WebsitesNewRoute
   '/blog/': typeof BlogIndexRoute
   '/guide/': typeof GuideIndexRoute
   '/projects/': typeof ProjectsIndexRoute
@@ -234,6 +252,8 @@ export interface FileRouteTypes {
     | '/gifts/new'
     | '/projects/$slug'
     | '/review/$slug'
+    | '/websites/$id'
+    | '/websites/new'
     | '/blog/'
     | '/guide/'
     | '/projects/'
@@ -258,6 +278,8 @@ export interface FileRouteTypes {
     | '/gifts/new'
     | '/projects/$slug'
     | '/review/$slug'
+    | '/websites/$id'
+    | '/websites/new'
     | '/blog'
     | '/guide'
     | '/projects'
@@ -282,6 +304,8 @@ export interface FileRouteTypes {
     | '/gifts_/new'
     | '/projects/$slug'
     | '/review/$slug'
+    | '/websites/$id'
+    | '/websites/new'
     | '/blog/'
     | '/guide/'
     | '/projects/'
@@ -307,6 +331,8 @@ export interface RootRouteChildren {
   GiftsNewRoute: typeof GiftsNewRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   ReviewSlugRoute: typeof ReviewSlugRoute
+  WebsitesIdRoute: typeof WebsitesIdRoute
+  WebsitesNewRoute: typeof WebsitesNewRoute
   BlogIndexRoute: typeof BlogIndexRoute
   GuideIndexRoute: typeof GuideIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
@@ -416,6 +442,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/websites/new': {
+      id: '/websites/new'
+      path: '/websites/new'
+      fullPath: '/websites/new'
+      preLoaderRoute: typeof WebsitesNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/websites/$id': {
+      id: '/websites/$id'
+      path: '/websites/$id'
+      fullPath: '/websites/$id'
+      preLoaderRoute: typeof WebsitesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/review/$slug': {
       id: '/review/$slug'
       path: '/review/$slug'
@@ -491,6 +531,8 @@ const rootRouteChildren: RootRouteChildren = {
   GiftsNewRoute: GiftsNewRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   ReviewSlugRoute: ReviewSlugRoute,
+  WebsitesIdRoute: WebsitesIdRoute,
+  WebsitesNewRoute: WebsitesNewRoute,
   BlogIndexRoute: BlogIndexRoute,
   GuideIndexRoute: GuideIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,

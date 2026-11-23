@@ -1,9 +1,9 @@
 import { getGifts } from "@/api/d1/gifts.api";
+import { getWebsites } from "@/api/d1/websites.api";
 import { Group } from "@/components/atoms/group";
 import { FormSelect } from "@/components/form/molecules/form-select";
 import { SquarePenIcon } from "@/components/icons/square-pen";
 import { Anchor } from "@/components/molecules/anchor";
-import { websites } from "@/content/gifts/ideas";
 import { shuffleArray } from "@/lib/utils";
 import { MovieInfo, Page, Panel } from "@/styles/routes/blog.styled";
 import {
@@ -54,10 +54,19 @@ const giftsQuery = queryOptions({
   staleTime: 5 * 60 * 1000,
 });
 
+const websitesQuery = queryOptions({
+  queryKey: ["websites"],
+  queryFn: () => getWebsites(),
+  staleTime: 5 * 60 * 1000,
+});
+
 export const Route = createFileRoute("/gifts")({
   // shuffled in the loader so the server and client render the same order
   loader: async ({ context }) => {
-    const gifts = await context.queryClient.ensureQueryData(giftsQuery);
+    const [gifts] = await Promise.all([
+      context.queryClient.ensureQueryData(giftsQuery),
+      context.queryClient.ensureQueryData(websitesQuery),
+    ]);
     return { order: shuffleArray(gifts.map((gift) => gift.id)) };
   },
   component: GiftComponent,
@@ -80,6 +89,7 @@ function GiftComponent() {
   const { isAdmin } = useRouteContext({ from: "__root__" });
 
   const { data: gifts = [] } = useQuery(giftsQuery);
+  const { data: websites = [] } = useQuery(websitesQuery);
 
   // gifts added since the loader ran aren't in `order`, so they go last
   const shuffledIdeas = useMemo(() => {
@@ -193,12 +203,29 @@ function GiftComponent() {
           <IdeasGrid>{visibleIdeas.map((idea) => renderIdea(idea))}</IdeasGrid>
         )}
 
-        <h2>Websites</h2>
+        <Group align="center" justify="space-between">
+          <h2>Websites</h2>
+          {isAdmin && (
+            <Anchor link="/websites/new" text="Add website" variant="button" />
+          )}
+        </Group>
         <WebsitesList>
           {websites.map((website) => (
-            <p key={website.name}>
+            <p key={website.id}>
               <Anchor link={website.url} text={website.name} variant="link" /> -{" "}
               {website.description}
+              {isAdmin && (
+                <>
+                  {" "}
+                  (
+                  <Anchor
+                    link={`/websites/${website.id}`}
+                    text="edit"
+                    variant="link"
+                  />
+                  )
+                </>
+              )}
             </p>
           ))}
         </WebsitesList>

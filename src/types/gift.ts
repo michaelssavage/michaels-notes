@@ -33,3 +33,11 @@ export type Gift = {
   price: string;
   description: string;
 };
+
+export type Website = {
+  id: string;
+  name: string;
+  category: GiftCategory;
+  url: string;
+  description: string;
+};
