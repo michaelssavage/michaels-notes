@@ -1,8 +1,8 @@
 ---
 id: 15
-title: New Music Releases
+title: Cookie Jar (New Music Releases)
 date: January 20, 2025
-lastUpdated: July 5, 2026
+lastUpdated: November 26, 2026
 description: "A music discovery application I used became a paid service. I was annoyed but understood the developer's decision. I applied Spite Driven Programming to build my own version of the using the Spotify API."
 type: blog
 ---
@@ -22,7 +22,7 @@ I was a big fan of the music discovery application Crabhands, which I used on mo
 ## Spite-driven programming
 I created a full-stack app with an uncontroversial tech stack: React.js, Typescript, Express.js, and MongoDB for the database. I would have usually fired ahead with the frontend, but I wanted to focus on the backend first for this project. I tried to have a well-structured code architecture based on online advice. I added dependency injection to wire the repositories, services, and controllers together, I added retry and backoff logic in case I hit the Spotify API rate limit, which I did a few times early on, and I added concurrency logic so one call didn't fail the entire process.
 
-My target was to log in with my Spotify account, authenticate with the Spotify API, and ultimately have the app update a playlist with new releases from my saved artists automatically. End goal achieved! I have automatic token refresh every 4 minutes in the background with route guards for login state. The application is deployed to Render which gets triggered by a webhook to wake up and run checks for new tracks, albums, or mixes from any of my saved artists that day. Any successful hits are then added to the "New Music Releases" playlist on Spotify.
+My target was to log in with my Spotify account, authenticate with the Spotify API, and ultimately have the app update a playlist with new releases from my saved artists automatically. End goal achieved! I have automatic token refresh every 4 minutes in the background with route guards for login state. The application is deployed to Render which gets triggered by a webhook to wake up and run checks for new tracks, albums, or mixes from any of my saved artists that day. Any successful hits are then added to a playlist on Spotify, which is called "Cookie Jar" now (it was "New Music Releases" originally).
 
 With lots of tinkering here and there, I have been working on these features:
 
@@ -34,5 +34,16 @@ I can search Spotify's catalog directly for artists, albums, and tracks, and sav
 
 ## Listen Later
 From the playlist updates tab, I can push any new-release track into a separate playlist called "Listen Later" that I use daily to clear progress of new and old music.
+
+## Using it from Spotify
+I wanted something I could set up once and forget about, so it's totally usable and maintainable from Spotify with just two playlists. I add artists to "Artist Tracker", the new releases show up in "Cookie Jar", and the app creates both playlists for me the first time I log in. After that I don't need to open the app at all, although the dashboard is still there if you want it.
+
+<video src="/project/new-music/spotify-only.mp4" autoPlay controls loop muted playsInline />
+
+## Tracking artists
+If you'd rather use the app, you can track new artists from your liked songs, from the search, or from the artists you follow on Spotify. The followed artists page can bulk track all of them in one click, which saves a lot of time if you're starting from scratch (it only shows up when you're not tracking anyone yet).
+
+## Seen Live
+I added a page for the gigs and festivals I've been to. I add an artist, plus the event and year I saw them, and it shows a breakdown of the genres of the artists I've marked. The genres come from Last.fm tags, and I can override them by hand when they're off or missing.
 
 <Anchor text="Github Link" link="https://github.com/michaelssavage/new-music-releases" variant="button" isExternal /> 

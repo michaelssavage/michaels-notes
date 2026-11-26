@@ -1,6 +1,6 @@
 ---
 id: 2
-title: New Music
+title: Cookie Jar
 date: jan 19, 2025
 description: Full stack app that updates a Spotify playlist with new music releases
 live: https://new-music-releases.onrender.com/
@@ -20,32 +20,47 @@ colors:
 
 ### Overview
 
-A full-stack TypeScript application that automatically creates a Spotify playlist called "New Music Releases" and populates it with new tracks, albums, or mixes from saved artists. Built with React and Express in a monorepo architecture, it exposes a dashboard for managing tracked artists, browsing liked songs, and reviewing playlist updates. Additionally, the app monitors a different Spotify playlist called "Artist Tracker" and updates the database with any new artists.
+A full-stack TypeScript application that automatically creates a Spotify playlist called "Cookie Jar" and populates it with new tracks, albums, or mixes from saved artists. Built with React and Express in a monorepo architecture, it exposes a dashboard for managing tracked artists, browsing liked songs, and reviewing playlist updates. Additionally, the app monitors a different Spotify playlist called "Artist Tracker" and updates the database with any new artists. The whole thing can be run from Spotify with those two playlists, and it is currently in Spotify development mode, used by three people with their own accounts and playlists.
 
+
+<video src="/project/new-music/demo-video.mp4" autoPlay controls loop muted playsInline />
 
 ### Key Features
 
 #### Playlist automation
 
-A GitHub Actions workflow fires daily at midnight UTC, calling a JWT-protected `/api/trigger-schedule` endpoint on the server. The scheduler fetches every user's tracked artists, checks the Spotify API for albums released that day, and appends any new tracks to the user's "New Music Releases" playlist. A manual trigger with a custom `fromDate` param is also supported for backfills.
+A GitHub Actions workflow fires daily at midnight UTC, calling a JWT-protected `/api/trigger-schedule` endpoint on the server. The scheduler fetches every user's tracked artists, checks the Spotify API for albums released that day, and appends any new tracks to the user's "Cookie Jar" playlist. A manual trigger with a custom `fromDate` param is also supported for backfills.
+
+#### Spotify only
+
+Everything can be maintained from Spotify itself with two playlists. Adding an artist to "Artist Tracker" starts tracking them, and their new releases land in "Cookie Jar". The app creates both playlists on first login, so after setup there is no need to open the dashboard.
+
+<video src="/project/new-music/spotify-only.mp4" autoPlay controls loop muted playsInline />
 
 #### Saved artists
 
-Users can search the Spotify catalogue and pin artists for tracking. The table is built with TanStack React Table and supports column sorting and fuzzy text filtering. Clicking an artist opens a side panel with follower count, genres, and a direct Spotify link.
+Artists can be tracked from the search, from the liked songs, or from the artists followed on Spotify. The table is built with TanStack React Table and supports column sorting and fuzzy text filtering. Clicking an artist opens a side panel with follower count, genres, and a direct Spotify link.
 
-<Picture src="/project/new-music/saved-artist.png" alt="Saved artists table" />
+#### Followed artists
+
+Lists the artists followed on Spotify, and users who are not tracking anyone yet can bulk track all of them in one click.
 
 #### Playlist updates
 
-Displays the tracks currently in the "New Music Releases" playlist with album art, release date, and a deep link back to Spotify. Admins can manually trigger a sync from the UI.
+Displays the tracks currently in the "Cookie Jar" playlist with album art, release date, and a deep link back to Spotify. Admins can manually trigger a sync from the UI.
 
-<Picture src="/project/new-music/updates.png" alt="Playlist updates table" />
 
 #### Liked songs
 
 Renders all of the user's liked tracks with infinite scrolling powered by the Intersection Observer API, so the full library loads progressively without pagination controls.
 
-<Picture src="/project/new-music/liked.png" alt="Liked songs table" />
+#### Seen live
+
+Artists seen at gigs and festivals can be added with the event and year. Genres come from Last.fm tags, grouped into a handful of buckets, and can be overridden by hand. A bar chart shows the genre breakdown, and clicking a bar filters the artist list.
+
+#### Multiple users
+
+Each user has their own account, tracked artists, seen-live list and playlists. I can add new users in the Spotify dashboard, up to five, and two friends use it at the moment.
 
 ### Implementation
 
@@ -63,7 +78,6 @@ The `SchedulerService` wraps job execution with safeguards — it skips a run if
 
 <Anchor link="https://vite.dev/" text="Vite" variant="link" isExternal /> builds the frontend in 4-5 seconds and outputs static assets that Express serves directly, keeping the deployment a single process. The UI is TypeScript and React, styled with Emotion CSS-in-JS.
 
-<Picture src="/project/new-music/tanstack.png" alt="TanStack apps" />
 
 <Anchor link="https://tanstack.com/router" text="TanStack Router" variant="link" isExternal /> handles file-based routing with built-in auth guards (`requireAuth` / `requireUnauth`) that run before each route renders. <Anchor link="https://tanstack.com/query" text="TanStack Query" variant="link" isExternal /> manages all server state — caching, background refetches, and mutations — while <Anchor link="https://zustand.pmnd.rs/" text="Zustand" variant="link" isExternal /> holds lightweight client-only state like the authenticated user and the saved artists list.
 
