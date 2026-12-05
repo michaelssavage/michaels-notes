@@ -31,7 +31,6 @@ export interface IReview {
 }
 
 export interface IBite {
-  id: string;
   slug: string;
   date: string;
   lastUpdated?: string;

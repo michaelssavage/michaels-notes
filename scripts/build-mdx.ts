@@ -19,7 +19,28 @@ const globals = {
   },
 };
 
-async function compilePost(category: string, slug: string, filePath: string) {
+// Files are named like "21-la-bola-negra.mdx"; the slug drops the number and first dash
+function slugFromFile(file: string) {
+  return file.replace(/\.mdx$/, "").replace(/^\d+-/, "");
+}
+
+const categories = ["projects", "blogs", "reviews", "bites"] as const;
+type Category = (typeof categories)[number];
+
+const postTypes = { blogs: "blog", reviews: "review", bites: "bite" } as const;
+
+// Fields that come from where the file lives instead of its frontmatter:
+// projects take their id (used for ordering) from the filename number,
+// everything else takes its type from its folder
+function derivedFields(category: Category, file: string) {
+  if (category !== "projects") return { type: postTypes[category] };
+
+  const match = file.match(/^(\d+)-/);
+  if (!match) throw new Error(`Project file needs a number prefix: ${file}`);
+  return { id: Number(match[1]) };
+}
+
+async function compilePost(category: Category, slug: string, filePath: string) {
   console.log(`Compiling ${category}/${slug}...`);
 
   const { bundleMDX } = await import("mdx-bundler");
@@ -66,7 +87,9 @@ async function compilePost(category: string, slug: string, filePath: string) {
   }
 }
 
-function extractFrontmatter<T>(directory: string): T[] {
+function extractFrontmatter<T>(contentDir: string, category: Category): T[] {
+  const directory = path.join(contentDir, category);
+
   if (!fs.existsSync(directory)) {
     console.warn(`Directory not found: ${directory}`);
     return [];
@@ -83,7 +106,8 @@ function extractFrontmatter<T>(directory: string): T[] {
 
     return {
       ...frontmatter,
-      slug: file.replace(".mdx", ""),
+      ...derivedFields(category, file),
+      slug: slugFromFile(file),
     } as T;
   });
 }
@@ -96,18 +120,14 @@ async function compileAllPosts(contentDir: string) {
   fs.mkdirSync(outputDir, { recursive: true });
 
   const postsIndex: IPosts = {
-    projects: extractFrontmatter<IProject>(
-      path.join(contentDir, "projects"),
-    ).sort(sortByDate),
-    blogs: extractFrontmatter<IBlog>(path.join(contentDir, "blogs")).sort(
+    projects: extractFrontmatter<IProject>(contentDir, "projects").sort(
       sortByDate,
     ),
-    reviews: extractFrontmatter<IReview>(path.join(contentDir, "reviews")).sort(
+    blogs: extractFrontmatter<IBlog>(contentDir, "blogs").sort(sortByDate),
+    reviews: extractFrontmatter<IReview>(contentDir, "reviews").sort(
       sortByDate,
     ),
-    bites: extractFrontmatter<IBite>(path.join(contentDir, "bites")).sort(
-      sortByDate,
-    ),
+    bites: extractFrontmatter<IBite>(contentDir, "bites").sort(sortByDate),
   };
 
   fs.writeFileSync(
@@ -116,8 +136,6 @@ async function compileAllPosts(contentDir: string) {
   );
 
   console.log("Posts index compiled successfully");
-
-  const categories = ["projects", "blogs", "reviews", "bites"] as const;
 
   for (const category of categories) {
     const categoryDir = path.join(contentDir, category);
@@ -134,7 +152,7 @@ async function compileAllPosts(contentDir: string) {
     console.log(`\nCompiling ${files.length} ${category}...`);
 
     for (const file of files) {
-      const slug = file.replace(".mdx", "");
+      const slug = slugFromFile(file);
       const filePath = path.join(categoryDir, file);
 
       try {
@@ -142,7 +160,11 @@ async function compileAllPosts(contentDir: string) {
 
         fs.writeFileSync(
           path.join(categoryOutputDir, `${slug}.json`),
-          JSON.stringify(compiledPost, null, 2),
+          JSON.stringify(
+            { ...compiledPost, ...derivedFields(category, file) },
+            null,
+            2,
+          ),
         );
 
         console.log(`✓ ${category}/${slug}`);
