@@ -20,4 +20,7 @@
       "remote": true,
     },
   ],
+  "vars": {
+    "VITE_UPLOADCARE_KEY": "239c4d3af0fbb9a65251",
+  },
 }

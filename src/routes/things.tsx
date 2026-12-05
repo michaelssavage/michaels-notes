@@ -1,9 +1,8 @@
 import { Player } from "@/components/atoms/player";
 import { Anchor } from "@/components/molecules/anchor";
-import { forPhoneOnly } from "@/styles/abstracts/mixins.styled";
+import felineImg from "@/content/doodles/feline.png";
 import { Heading, Page } from "@/styles/routes/blog.styled";
-import { MiscContainer, PostList } from "@/styles/routes/routes.styled";
-import { css } from "@emotion/react";
+import { MiscContainer } from "@/styles/routes/routes.styled";
 import styled from "@emotion/styled";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
@@ -16,6 +15,10 @@ interface ContentItem {
   title: string | React.ReactNode;
   link?: string;
   description: React.ReactNode;
+  image?: string;
+  imageAlt?: string;
+  fullWidth?: boolean;
+  containImage?: boolean;
 }
 
 const BlockLink = styled(Link)`
@@ -24,17 +27,32 @@ const BlockLink = styled(Link)`
   z-index: 0;
 `;
 
-const Container = styled.div`
+const Grid = styled.div`
+  columns: 1;
+  column-gap: 1.5rem;
+
+  @media (min-width: 768px) {
+    columns: 2;
+  }
+
+  @media (min-width: 1200px) {
+    columns: 3;
+  }
+`;
+
+const Card = styled.div<{ fullWidth?: boolean }>`
   position: relative;
   display: flex;
   flex-direction: column;
-  flex: 1;
   gap: 0.5rem;
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
   padding: 1rem;
   background-color: var(--color-white);
   border: 1px solid var(--color-black);
   box-shadow: var(--color-black) 5px 5px;
   transition: transform 0.3s ease;
+  ${({ fullWidth }) => fullWidth && "column-span: all;"}
 
   h3 {
     font-weight: 600;
@@ -42,40 +60,18 @@ const Container = styled.div`
     font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
   }
 
-  &:nth-of-type(1),
-  &:nth-of-type(2) {
-    grid-column: span 6;
-  }
-
-  &:nth-of-type(3) {
-    grid-column: span 5;
-  }
-
-  &:nth-of-type(4) {
-    grid-column: span 7;
-  }
-
-  &:nth-of-type(5) {
-    grid-column: span 7;
-  }
-
-  &:nth-of-type(6) {
-    grid-column: span 5;
-  }
-
-  &:nth-of-type(7) {
-    grid-column: span 12;
-  }
-
-  ${forPhoneOnly(css`
-    &:nth-of-type(n) {
-      grid-column: span 1;
-    }
-  `)}
-
   &:hover {
     transform: translateY(-2px);
   }
+`;
+
+const CardImage = styled.img<{ cover?: boolean }>`
+  display: block;
+  width: calc(100% + 2rem);
+  max-width: none;
+  ${({ cover }) => cover && "aspect-ratio: 16 / 9; object-fit: cover;"}
+  margin: -1rem -1rem 0.5rem;
+  border-bottom: 1px solid var(--color-black);
 `;
 
 export const Route = createFileRoute("/things")({
@@ -94,7 +90,7 @@ export const Route = createFileRoute("/things")({
 
 const content: ContentItem[] = [
   {
-    id: "1-spanish-worksheets",
+    id: "spanish-worksheets",
     title: "Spanish Worksheets",
     link: "/worksheets",
     description: (
@@ -108,9 +104,47 @@ const content: ContentItem[] = [
   },
 
   {
-    id: "2-barcelona-guide",
+    id: "gifts",
+    title: "Gift Guide",
+    link: "/gifts",
+    image: "/things/gift.jpg",
+    imageAlt: "A wrapped gift",
+    description: (
+      <p>
+        I&apos;m trying to be better at giving gifts! Maybe you&apos;ll find
+        something useful here.
+      </p>
+    ),
+  },
+
+  {
+    id: "doodles",
+    title: "Doodles",
+    link: "/doodles",
+    image: felineImg,
+    imageAlt: "A doodle of a cat",
+    containImage: true,
+    description: <p>Tattoo ideas and really bad jokes.</p>,
+  },
+
+  {
+    id: "tracks-and-mixes",
+    title: "Music",
+    link: "/music",
+    description: (
+      <p>
+        A collection of tracks on SoundCloud and DJ mixes streamed from
+        Archive.org, with waveforms generated using wavesurfer.js.
+      </p>
+    ),
+  },
+
+  {
+    id: "barcelona-guide",
     title: "Barcelona guide",
     link: "/guide/barcelona",
+    image: "/things/barcelona.avif",
+    imageAlt: "Bunkers del Carmel overlooking Barcelona",
     description: (
       <p>
         Things to do and see, activities, live music venues, and other fun
@@ -127,37 +161,7 @@ const content: ContentItem[] = [
   },
 
   {
-    id: "3-doodles",
-    title: "Doodles",
-    link: "/doodles",
-    description: <p>Tattoo ideas and really bad jokes.</p>,
-  },
-
-  {
-    id: "4-gifts",
-    title: "Gift Guide",
-    link: "/gifts",
-    description: (
-      <p>
-        I&apos;m trying to be better at giving gifts! Maybe you&apos;ll find
-        something useful here.
-      </p>
-    ),
-  },
-
-  {
-    id: "5-tracks-and-mixes",
-    title: "Music",
-    link: "/music",
-    description: (
-      <p>
-        A collection of tracks on SoundCloud and DJ mixes streamed from
-        Archive.org, with waveforms generated using wavesurfer.js.
-      </p>
-    ),
-  },
-  {
-    id: "6-rekordbox-text-prettifier",
+    id: "rekordbox-text-prettifier",
     title: "Rekordbox text prettifier",
     link: "/pretty-text",
     description: (
@@ -168,7 +172,7 @@ const content: ContentItem[] = [
     ),
   },
   {
-    id: "7-dj-background",
+    id: "dj-background",
     title: (
       <Player
         videoId="zGB_YubjRN8?si=uzfBT05mcp_fz5-4"
@@ -195,15 +199,22 @@ function RouteComponent() {
           <Anchor link="/services" text="services" variant="link" /> page.
         </p>
 
-        <PostList>
+        <Grid>
           {content.map((item) => (
-            <Container key={item.id}>
+            <Card key={item.id} fullWidth={item.fullWidth}>
               {item.link && <BlockLink to={item.link} />}
+              {item.image && (
+                <CardImage
+                  src={item.image}
+                  alt={item.imageAlt ?? ""}
+                  cover={!item.containImage}
+                />
+              )}
               <h3>{item.title}</h3>
               {item.description}
-            </Container>
+            </Card>
           ))}
-        </PostList>
+        </Grid>
       </MiscContainer>
     </Page>
   );

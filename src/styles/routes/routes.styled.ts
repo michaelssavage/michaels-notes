@@ -36,18 +36,6 @@ export const MiscContainer = styled.div`
   font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.3rem);
 `;
 
-export const PostList = styled.div`
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 4px;
-  background-color: var(--color-black);
-  box-shadow: var(--color-black) 5px 5px;
-
-  ${forPhoneOnly(css`
-    grid-template-columns: 1fr;
-  `)}
-`;
-
 export const masonryImgStyles = css`
   cursor: pointer;
   transition: transform 0.2s ease;
