@@ -3,6 +3,7 @@ import { getMiniPosts } from "@/api/posts.api";
 import { Floating } from "@/components/atoms/floating";
 import { Group } from "@/components/atoms/group";
 import { HomeLine } from "@/components/atoms/home-line";
+import { Weather } from "@/components/atoms/weather";
 import { CircleIcon } from "@/components/icons";
 import { FilterIcon } from "@/components/icons/filter";
 import { SortIcon } from "@/components/icons/sort";
@@ -12,7 +13,6 @@ import { NoPost } from "@/components/molecules/post/no-post";
 import Post from "@/components/molecules/post/post";
 import { SearchBox } from "@/components/molecules/search-box";
 import { mainSearchStyled } from "@/components/molecules/search-box/search-box.styled";
-import { Weather } from "@/components/molecules/weather/weather";
 import { sortByDate, sortByViews } from "@/lib/utils";
 import { customSelectStyles } from "@/styles/abstracts/react-select.styled";
 import {
