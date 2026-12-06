@@ -1,3 +1,4 @@
+import { WEB_HOST } from "@/lib/constants";
 import { LastFmArtistInfo } from "@/types/lastfm";
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseStatus } from "@tanstack/react-start/server";
@@ -24,7 +25,7 @@ export const getLastFmTrack = createServerFn({ method: "GET" })
     try {
       const res = await fetch(url, {
         headers: {
-          "User-Agent": "michaelsavage.ie/1.0 (Last.fm integration)",
+          "User-Agent": `${WEB_HOST}/1.0 (Last.fm integration)`,
         },
       });
 

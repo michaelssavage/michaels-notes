@@ -1,3 +1,4 @@
+import { WEB_HOST } from "@/lib/constants";
 import { PostHogProvider as PostHogProviderReact } from "posthog-js/react";
 
 interface HogProps {
@@ -17,7 +18,7 @@ export default function PostHogProvider({ children }: HogProps) {
     <PostHogProviderReact
       apiKey={VITE_PUBLIC_POSTHOG_KEY}
       options={{
-        api_host: "https://e.michaelsavage.ie",
+        api_host: `https://e.${WEB_HOST}`,
         ui_host: "https://eu.posthog.com",
         defaults: "2026-01-30",
         capture_exceptions: true,

@@ -1,3 +1,4 @@
+import { WEB_HOST } from "@/lib/constants";
 import { getViews, recordView } from "@/api/d1/views.api";
 import { getFullPost } from "@/api/posts.api";
 import { Group } from "@/components/atoms/group";
@@ -16,7 +17,7 @@ import { Suspense, useEffect, useState } from "react";
 
 const title = "Blog | Michael Savage";
 const description = "Learnings, mishaps, and articles about random things.";
-const url = "https://michaelsavage.com/blog";
+const url = `https://${WEB_HOST}/blog`;
 
 export const Route = createFileRoute("/blog/$slug")({
   component: Slug,

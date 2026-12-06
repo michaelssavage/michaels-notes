@@ -1,3 +1,4 @@
+import { WEB_HOST } from "@/lib/constants";
 import { Picture } from "@/components/molecules/picture";
 import { shuffleArray } from "@/lib/utils";
 import { Page, Panel } from "@/styles/routes/blog.styled";
@@ -13,7 +14,7 @@ import { useEffect, useMemo, useState } from "react";
 const title = "Doodles | Michael Savage";
 const description =
   "Collection of doodles and sketches, tattoo ideas, and bad jokes.";
-const url = "https://michaelsavage.com/doodles";
+const url = `https://${WEB_HOST}/doodles`;
 
 export const Route = createFileRoute("/doodles")({
   component: RouteComponent,

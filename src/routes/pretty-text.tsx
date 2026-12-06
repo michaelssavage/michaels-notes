@@ -1,3 +1,4 @@
+import { WEB_HOST } from "@/lib/constants";
 import { Group } from "@/components/atoms/group";
 import { Checkbox } from "@/components/form/checkbox";
 import { CopyIcon, GithubIcon } from "@/components/icons";
@@ -23,7 +24,7 @@ import toast from "react-hot-toast";
 const title = "Rekordbox Prettifier | Michael Savage";
 const description =
   "Get the track setlist from a .txt file from Rekordbox after recording a mix.";
-const url = "https://michaelsavage.com/pretty-text";
+const url = `https://${WEB_HOST}/pretty-text`;
 
 export const Route = createFileRoute("/pretty-text")({
   component: RekordboxPrettifier,

@@ -1,3 +1,4 @@
+import { WEB_HOST } from "@/lib/constants";
 import { getGuide } from "@/api/d1/city-guide.api";
 import { Group } from "@/components/atoms/group";
 import { FormLabel } from "@/components/form/form-label";
@@ -61,7 +62,7 @@ const ITEMS_PER_PAGE = 12;
 const title = "Barcelona Guide | Michael Savage";
 const description =
   "Barcelona guide with places to visit, activities, and entertainment options.";
-const url = "https://michaelsavage.com/guide/barcelona";
+const url = `https://${WEB_HOST}/guide/barcelona`;
 
 export const Route = createFileRoute("/guide/barcelona/")({
   component: RouteComponent,

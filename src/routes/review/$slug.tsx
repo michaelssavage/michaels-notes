@@ -1,3 +1,6 @@
+import { OG_IMAGE, WEB_HOST } from "@/lib/constants";
+import { absoluteUrl } from "@/lib/utils";
+import { Picture } from "@/components/molecules/picture";
 import { getViews, recordView } from "@/api/d1/views.api";
 import { getFullPost } from "@/api/posts.api";
 import { Group } from "@/components/atoms/group";
@@ -22,7 +25,7 @@ import { Suspense, useEffect, useState } from "react";
 const title = "Review | Michael Savage";
 const description =
   "Movie reviews, critiques, and general ramblings of new media I watch.";
-const url = "https://michaelsavage.com/review";
+const url = `https://${WEB_HOST}/review`;
 
 export const Route = createFileRoute("/review/$slug")({
   component: Slug,
@@ -47,6 +50,10 @@ export const Route = createFileRoute("/review/$slug")({
       { property: "og:type", content: "article" },
       { property: "article:published_time", content: d?.post?.date || "" },
       { property: "article:author", content: "Michael Savage" },
+      {
+        property: "og:image",
+        content: d?.post?.image ? absoluteUrl(d.post.image) : OG_IMAGE,
+      },
     ],
   }),
   pendingComponent: () => (
@@ -94,6 +101,11 @@ function Slug() {
             Directed by {post.director} ({post.releaseYear})
           </MovieInfo>
           <section>
+            <Picture
+              src={post.image}
+              alt={post.title}
+              caption={post.imageCaption}
+            />
             <ClientOnly>
               <Markdown content={post} />
             </ClientOnly>

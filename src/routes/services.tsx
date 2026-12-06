@@ -1,3 +1,4 @@
+import { WEB_HOST } from "@/lib/constants";
 import { MailIcon } from "@/components/icons";
 import { Anchor } from "@/components/molecules/anchor";
 import { Picture } from "@/components/molecules/picture";
@@ -38,7 +39,7 @@ const featuredSites = [
 const title = "Services | Michael Savage";
 const description =
   "Bespoke website development — portfolios, blogs, event pages, and business sites.";
-const url = "https://michaelsavage.com/services";
+const url = `https://${WEB_HOST}/services`;
 
 export const Route = createFileRoute("/services")({
   component: RouteComponent,

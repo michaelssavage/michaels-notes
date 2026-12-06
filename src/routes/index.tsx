@@ -1,3 +1,4 @@
+import { WEB_HOST } from "@/lib/constants";
 import { getAllViews } from "@/api/d1/views.api";
 import { getMiniPosts } from "@/api/posts.api";
 import { Floating } from "@/components/atoms/floating";
@@ -50,7 +51,7 @@ const sortOptions: SortOption[] = [
 
 const title = "Writings | Michael Savage";
 const description = "Learnings, mishaps, and articles about random things.";
-const url = "https://michaelsavage.com/";
+const url = `https://${WEB_HOST}/`;
 
 export const Route = createFileRoute("/")({
   component: Blog,

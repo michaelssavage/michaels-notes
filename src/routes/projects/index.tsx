@@ -1,3 +1,4 @@
+import { WEB_HOST } from "@/lib/constants";
 import { getProjects } from "@/api/posts.api";
 import { Group } from "@/components/atoms/group";
 import { LoadingProject } from "@/components/atoms/project/loading-project";
@@ -15,7 +16,7 @@ import { useMemo, useState } from "react";
 const title = "Projects | Michael Savage";
 const description =
   "My personal development, work, code challenges, and university projects";
-const url = "https://michaelsavage.com/projects";
+const url = `https://${WEB_HOST}/projects`;
 
 export const Route = createFileRoute("/projects/")({
   component: Projects,

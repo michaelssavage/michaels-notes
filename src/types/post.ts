@@ -22,6 +22,8 @@ export interface IReview {
   date: string;
   lastUpdated?: string;
   description: string;
+  image: string;
+  imageCaption?: string;
   director: string;
   draft?: boolean;
   isExternal?: string;

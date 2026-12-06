@@ -1,3 +1,4 @@
+import { WEB_HOST } from "@/lib/constants";
 import { getGifts } from "@/api/d1/gifts.api";
 import { getWebsites } from "@/api/d1/websites.api";
 import { Group } from "@/components/atoms/group";
@@ -25,7 +26,7 @@ import { useMemo, useState } from "react";
 const title = "Gift Ideas | Michael Savage";
 const description =
   "A curated list of gift ideas collected over the years by an Irish person living in Barcelona.";
-const url = "https://michaelsavage.com/gifts";
+const url = `https://${WEB_HOST}/gifts`;
 
 type SortOrder =
   | "default"

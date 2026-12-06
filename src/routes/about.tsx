@@ -1,3 +1,4 @@
+import { WEB_HOST } from "@/lib/constants";
 import { ErrorBoundary } from "@/components/atoms/error-boundary";
 import { Group } from "@/components/atoms/group";
 import { SectionInView } from "@/components/atoms/section-in-view";
@@ -20,7 +21,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 const title = "About Me | Michael Savage";
 const description = "About my background, experience, and interests";
-const url = "https://michaelsavage.com/about";
+const url = `https://${WEB_HOST}/about`;
 
 export const Route = createFileRoute("/about")({
   component: About,

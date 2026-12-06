@@ -1,3 +1,4 @@
+import { WEB_HOST } from "@/lib/constants";
 import { Player } from "@/components/atoms/player";
 import { Anchor } from "@/components/molecules/anchor";
 import felineImg from "@/content/doodles/feline.png";
@@ -8,7 +9,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 
 const title = "Things | Michael Savage";
 const description = "A collection of things I've made, used, or found useful.";
-const url = "https://michaelsavage.com/things";
+const url = `https://${WEB_HOST}/things`;
 
 interface ContentItem {
   id: string;

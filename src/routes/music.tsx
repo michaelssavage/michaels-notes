@@ -1,3 +1,4 @@
+import { WEB_HOST } from "@/lib/constants";
 import { AudioStreamer } from "@/components/atoms/audio-streamer/audio-streamer";
 import { Group } from "@/components/atoms/group";
 import { Anchor } from "@/components/molecules/anchor";
@@ -11,7 +12,7 @@ import { useState } from "react";
 const title = "Music | Michael Savage";
 const description =
   "Collection of tracks on SoundCloud and DJ mixes streamed from Archive.org, with waveforms generated using Wavesurfer.js.";
-const url = "https://michaelsavage.com/music";
+const url = `https://${WEB_HOST}/music`;
 
 export const Route = createFileRoute("/music")({
   component: RouteComponent,

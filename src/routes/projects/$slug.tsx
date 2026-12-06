@@ -1,3 +1,5 @@
+import { OG_IMAGE, WEB_HOST } from "@/lib/constants";
+import { absoluteUrl } from "@/lib/utils";
 import { getViews, recordView } from "@/api/d1/views.api";
 import { getFullPost } from "@/api/posts.api";
 import { Group } from "@/components/atoms/group";
@@ -19,7 +21,7 @@ import type { IProject } from "../../types/post";
 const title = "Projects | Michael Savage";
 const description =
   "My personal development, work, code challenges, and university projects";
-const url = "https://michaelsavage.com/projects";
+const url = `https://${WEB_HOST}/projects`;
 
 export const Route = createFileRoute("/projects/$slug")({
   component: Slug,
@@ -46,7 +48,7 @@ export const Route = createFileRoute("/projects/$slug")({
       { property: "article:author", content: "Michael Savage" },
       {
         property: "og:image",
-        content: d?.post?.image || "/media/portrait.png",
+        content: d?.post?.image ? absoluteUrl(d.post.image) : OG_IMAGE,
       },
     ],
   }),

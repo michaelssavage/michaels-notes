@@ -1,3 +1,4 @@
+import { OG_IMAGE, WEB_HOST } from "@/lib/constants";
 import { getGuideItem, updateGuideItem } from "@/api/d1/city-guide.api";
 import { Anchor } from "@/components/molecules/anchor";
 import GuideForm from "@/components/molecules/forms/guide-form";
@@ -14,7 +15,7 @@ import { toast } from "react-hot-toast";
 const title = "Barcelona Guide | Michael Savage";
 const description =
   "Barcelona guide with places to visit, activities, and entertainment options.";
-const url = "https://michaelsavage.com/guide/barcelona";
+const url = `https://${WEB_HOST}/guide/barcelona`;
 
 export const Route = createFileRoute("/guide/barcelona/$slug")({
   component: RouteComponent,
@@ -49,7 +50,7 @@ export const Route = createFileRoute("/guide/barcelona/$slug")({
       },
       {
         property: "og:image",
-        content: d?.item?.image || "/media/portrait.png",
+        content: d?.item?.image || OG_IMAGE,
       },
     ],
   }),

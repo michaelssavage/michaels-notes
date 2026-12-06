@@ -24,6 +24,7 @@ const review: IReview = {
   description: "Candlelit, slow, and beautiful.",
   director: "Stanley Kubrick",
   releaseYear: 1975,
+  image: "/blog/movies/redmond-barry.jpg",
   isFirst: false,
   type: "review",
   views: 1,

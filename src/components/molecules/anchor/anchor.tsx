@@ -1,3 +1,4 @@
+import { WEB_HOST } from "@/lib/constants";
 import type { SerializedStyles } from "@emotion/react";
 import { memo, type ReactElement } from "react";
 import { LinkStyle } from "./anchor.styled";
@@ -10,13 +11,11 @@ export type AnchorVariants =
   | "header"
   | "footer";
 
-const SITE_HOST = "michaelsavage.ie";
-
 function withUtm(link: string) {
   if (!/^https?:\/\//.test(link)) return link;
   const url = new URL(link);
-  if (url.hostname.replace(/^www\./, "") === SITE_HOST) return link;
-  url.searchParams.set("utm_source", SITE_HOST);
+  if (url.hostname.replace(/^www\./, "") === WEB_HOST) return link;
+  url.searchParams.set("utm_source", WEB_HOST);
   return url.toString();
 }
 

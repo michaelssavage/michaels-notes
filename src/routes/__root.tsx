@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { OG_IMAGE, WEB_HOST } from "@/lib/constants";
 import "@/styles/abstracts/colors.css";
 import "@/styles/abstracts/reset.css";
 
@@ -60,9 +61,9 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       { name: "author", content: "Michael Savage" },
       { name: "description", content: "Personal website of Michael Savage" },
       { property: "og:site_name", content: "Michael Savage" },
-      { property: "og:image", content: "/media/portrait.png" },
+      { property: "og:image", content: OG_IMAGE },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://michaelsavage.com" },
+      { property: "og:url", content: `https://${WEB_HOST}` },
       {
         property: "og:description",
         content: "Personal website of Michael Savage",

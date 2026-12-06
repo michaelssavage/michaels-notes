@@ -1,3 +1,5 @@
+import { WEB_HOST } from "@/lib/constants";
+
 export const sortByDate = <T extends { date: string }>(a: T, b: T): number => {
   return new Date(b.date).valueOf() - new Date(a.date).valueOf();
 };
@@ -87,3 +89,6 @@ export const shuffleArray = <T>(array: T[]): T[] => {
   }
   return shuffled;
 };
+
+export const absoluteUrl = (path: string): string =>
+  /^https?:\/\//.test(path) ? path : `https://${WEB_HOST}${path}`;

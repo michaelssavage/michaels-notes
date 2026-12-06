@@ -1,3 +1,4 @@
+import { WEB_HOST } from "@/lib/constants";
 import type {
   Worksheet,
   WorksheetItem,
@@ -190,7 +191,7 @@ function WorksheetsPage() {
               This project AI-generates {languageLabel} homework and gets
               updated every two days.{" "}
               <Anchor
-                link="https://michaelsavage.ie/projects/spanish-worksheets"
+                link={`https://${WEB_HOST}/projects/spanish-worksheets`}
                 text="Read about the project here."
                 variant="link"
               />{" "}
