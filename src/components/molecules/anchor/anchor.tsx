@@ -10,6 +10,16 @@ export type AnchorVariants =
   | "header"
   | "footer";
 
+const SITE_HOST = "michaelsavage.ie";
+
+function withUtm(link: string) {
+  if (!/^https?:\/\//.test(link)) return link;
+  const url = new URL(link);
+  if (url.hostname.replace(/^www\./, "") === SITE_HOST) return link;
+  url.searchParams.set("utm_source", SITE_HOST);
+  return url.toString();
+}
+
 interface Props {
   id?: string;
   link: string;
@@ -33,7 +43,7 @@ export const Anchor = memo(
     return (
       <LinkStyle
         id={id}
-        to={link}
+        to={isExternal ? withUtm(link) : link}
         variant={variant}
         rel={isExternal ? "noopener noreferrer" : undefined}
         target={isExternal ? "_blank" : undefined}

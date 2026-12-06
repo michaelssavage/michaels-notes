@@ -81,9 +81,8 @@ const FooterContent = ({
 
         <Icon
           label="Admin"
-          link="https://michaelsavage.com/login"
+          link="/login"
           icon={<UserIcon strokeWidth={1} />}
-          isExternal
         />
       </Wrapper>
     </FooterWrapper>
