@@ -21,6 +21,7 @@ import { Board } from "./board";
 import { Floating } from "./floating";
 import { Group } from "./group";
 import { Player } from "./player";
+import { SpotifyPlayer } from "./spotify-player";
 
 const MDX_GLOBAL_CONFIG = {
   MdxJsReact: {
@@ -50,6 +51,7 @@ const components = {
   ImgPositioner,
   CurrentPlay,
   Player,
+  SpotifyPlayer,
   Group,
   Floating,
   FillInTheBlank,
