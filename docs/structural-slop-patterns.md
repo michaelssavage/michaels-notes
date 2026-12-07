@@ -1,12 +1,12 @@
-# Structural slop patterns (S1–S9)
+# Structural slop patterns (S1–S10)
 
-This is the damaging layer. A design can have perfect typography and a tasteful color system and still be slop because the *composition* is identical to every other AI-generated page. Most skills miss this layer because it requires looking at the whole page, not individual tokens.
+This is the damaging layer. A design can have perfect typography and a tasteful color system and still be slop because the _composition_ is identical to every other AI-generated page. Most skills miss this layer because it requires looking at the whole page, not individual tokens.
 
 A fix at this layer usually means cutting sections, re-ordering priority, or changing the argument the page is trying to make — not restyling. That is the point.
 
-Entries use five fields: **Signal** (what you see), **Why it reads as slop** (the root cause), **Remediation** (the direction when avoiding the pattern), **When it's not slop** (the conditions under which this pattern is *not* slop — check this gate *before* flagging in audit mode), and **How to keep it tasteful** (positive direction for the tasteful variant, used in generation mode).
+Entries use five fields: **Signal** (what you see), **Why it reads as slop** (the root cause), **Remediation** (the direction when avoiding the pattern), **When it's not slop** (the conditions under which this pattern is _not_ slop — check this gate _before_ flagging in audit mode), and **How to keep it tasteful** (positive direction for the tasteful variant, used in generation mode).
 
-**All entries in this file are tagged `execution-sensitive`:** each S-pattern has a tasteful variant *when executed with real content*. The "How to keep it tasteful" line tells you how to do it well; the "When it's not slop" line tells you when not to flag it in audit mode. Counterpart files: `visual-patterns.md` (also `execution-sensitive`), `conceptual-patterns.md` (tagged `always-slop`).
+**All entries in this file are tagged `execution-sensitive`:** each S-pattern has a tasteful variant _when executed with real content_. The "How to keep it tasteful" line tells you how to do it well; the "When it's not slop" line tells you when not to flag it in audit mode. Counterpart files: `visual-slop-patterns.md` (also `execution-sensitive`), `conceptual-slop-patterns.md` (tagged `always-slop`).
 
 ---
 
@@ -16,11 +16,11 @@ Signal: hero section is centered text, H1 + one-line subhead + two CTAs ("Get st
 
 Why it reads as slop: this is the structure of every SaaS landing page template from 2022 onward. The model reaches for it because it is the distribution mean for "landing page." It is not wrong — it is just invisible.
 
-Remediation: ask what this hero is *arguing*. If the argument is "we are trustworthy and boring," the template fits. Most products have a stronger claim than that. Try: a specific customer screenshot, a single CTA with the actual action it performs, an asymmetric layout, or an editorial-style opener where the first visual element is a sentence, not a gradient button.
+Remediation: ask what this hero is _arguing_. If the argument is "we are trustworthy and boring," the template fits. Most products have a stronger claim than that. Try: a specific customer screenshot, a single CTA with the actual action it performs, an asymmetric layout, or an editorial-style opener where the first visual element is a sentence, not a gradient button.
 
 When it's not slop: a centered hero is slop ONLY when combined with abstract demo + two-CTA template + logo strip; a centered hero with a specific real-content asset directly below it (a real product screenshot, a real entity rendered, a real quote with attribution) is fine. Centering is not the offense.
 
-How to keep it tasteful: directly below the H1, render a *specific* piece of real product content (an actual decision row, a real ticket, a live metric, a real customer screenshot) — not a 3D illustration, not a logo strip; pair the centering with ONE primary CTA tied to the actual product action, not two abstract verbs. Centering with real content asserts focus; centering with abstraction reads as template.
+How to keep it tasteful: directly below the H1, render a _specific_ piece of real product content (an actual decision row, a real ticket, a live metric, a real customer screenshot) — not a 3D illustration, not a logo strip; pair the centering with ONE primary CTA tied to the actual product action, not two abstract verbs. Centering with real content asserts focus; centering with abstraction reads as template.
 
 ---
 
@@ -42,7 +42,7 @@ How to keep it tasteful: each box must carry a real screenshot or a specific ver
 
 Signal: a strip of low-opacity customer or tech-stack logos, usually 5–8 in a row, often labeled "Trusted by," "As seen in," or nothing at all. Stripe, Linear, Vercel, Notion, and OpenAI appear suspiciously often.
 
-Why it reads as slop: training data is full of templates that used those specific logos as placeholders. The model pastes them back. Even when the logos are real, logo soup as a *device* has become noise.
+Why it reads as slop: training data is full of templates that used those specific logos as placeholders. The model pastes them back. Even when the logos are real, logo soup as a _device_ has become noise.
 
 Remediation: if the user has real customers worth naming, name them with proper attribution and ideally a sentence of context ("Linear runs their [specific thing] on this"). If they do not, cut the section. A blank space is more honest than a wall of other companies' logos. If a social-proof element is needed, consider a specific quote, a number that is actually true, or nothing.
 
@@ -84,13 +84,13 @@ How to keep it tasteful: one tile takes 50%+ of the grid and earns it with a rea
 
 Signal: every card has the same padding, same radius, same shadow, same height. Every section has the same vertical rhythm. There is no visual hierarchy because no element is weighted differently from any other.
 
-Why it reads as slop: the model applied the default spacing token to everything because the prompt gave it no reason to emphasize anything. The page has no *tension*.
+Why it reads as slop: the model applied the default spacing token to everything because the prompt gave it no reason to emphasize anything. The page has no _tension_.
 
 Remediation: this is a design-system-level problem dressed as a styling problem. The fix is to decide what the three or four most important moments on the page are and let everything else recede. The short-term fix is to pick one element per page to break the uniform rhythm — a larger hero, a taller feature card, an off-grid quote — and let that be the page's anchor.
 
 When it's not slop: a deliberately flat utility tool (an admin panel, an internal dashboard, a data-entry app) where uniform rhythm IS the chosen language can be fine; the slop is uniform-by-default on a marketing or product page that needs hierarchy.
 
-How to keep it tasteful: if the product genuinely *is* a utility tool, commit to flat rhythm as the chosen language across every surface and remove decorative breaks; if it's a customer-facing page, pick three priority elements per page (one hero moment, one anchor metric, one closing CTA) and let them break the rhythm with deliberate weight — larger, taller, off-grid, or in a contrasting surface treatment.
+How to keep it tasteful: if the product genuinely _is_ a utility tool, commit to flat rhythm as the chosen language across every surface and remove decorative breaks; if it's a customer-facing page, pick three priority elements per page (one hero moment, one anchor metric, one closing CTA) and let them break the rhythm with deliberate weight — larger, taller, off-grid, or in a contrasting surface treatment.
 
 ---
 
@@ -133,3 +133,17 @@ Remediation: every chart should answer one specific question the user has. Write
 When it's not slop: a chart that answers one specific named question with real data, real axes, real time range, and a real source is fine; the slop is the decorative chart that decodes to no question at all.
 
 How to keep it tasteful: write the question the chart answers as a sentence in the chart title ("How is signup conversion trending this quarter?"), use real axes with real units and a real time range, and include a data source line in the footer ("Source: production analytics, updated 2026-05-09"); a chart that can't be summarized in one specific question shouldn't be on the page.
+
+---
+
+## S10 — Card inception
+
+Signal: every group of content wrapped in a bordered, rounded, shadowed container (`border border-slate-200 rounded-xl p-4 shadow-sm`), with cards nested inside cards inside an `auto-fit, minmax(280px, 1fr)` grid. Variant: a "fingernail" — a notch or coloured pill tab sticking out of a card's top edge.
+
+Why it reads as slop: the model struggles with whitespace and hierarchy, so instead of using margins and type scale to separate content it boxes everything.
+
+Remediation: separate content with spacing, divider rules and typographic hierarchy. Make the primary workspace large and asymmetric and secondary detail compact. Box only discrete objects the user acts on as a unit.
+
+When it's not slop: a list of genuinely discrete items (a trip, a proposal, a traveler) where each item is one card, one level deep.
+
+How to keep it tasteful: one container level; groups inside it are separated by dividers or spacing; if a tab carries information, make it the card's heading.

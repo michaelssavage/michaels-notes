@@ -1,3 +1,22 @@
+## Frontend (React)
+
+- Prefer fewer, high-signal tests. Tautological tests are harmful.
+- Avoid Overly Defensive Code. Validate at API/external boundaries; Fix data at the source instead of guarding every usage.
+- Avoid storing state that can be derived from other state — it can drift and become out of sync over time. Compute it instead.
+- File naming: All newly created files must use lowercase kebab-case (e.g., user-profile.tsx, error-boundary.tsx, api-client.ts).
+- UI audit: before finishing UI work, check the diff against `docs/visual-slop-patterns.md`, `docs/structural-slop-patterns.md`, `docs/conceptual-slop-patterns.md`. If an element only exists to look designed, delete it. The platform is a utility app, so flat and uniform is the right look there; the landing-page patterns (S1–S5) matter on `apps/website`.
+
+## Michael's voice
+
+When editing a post, keep the sentences and make the smallest change that fixes the issue. Do not rewrite paragraphs. Add a clause or a parenthetical rather than replacing my phrasing.
+
+- **Person and tone:** First person, conversational and candid. I say what I think ("I'm kind of tired of it", "Oops, I did it", "Can't complain about free gigs!"). Mild swearing is fine, sometimes starred out (f\*\*\*ing). I use Hiberno-English turns of phrases ("it'll be grand, sure", "a right laugh"). British/Irish spelling: colour, organise, recognisable, summarise.
+- **Sentences:** Long, comma-chained sentences with lists of three or four items ("finding jobs, finding accommodation, finding friends, and fitting into the community"). These are broken up by short asides, exclamation marks (sometimes "!!!") and the occasional one-line paragraph. Light, self-deprecating humour ("my body was in bits and pieces", "Not having to take vitamin D in the winter has been a nice side effect too!").
+- **Technical posts:** Plain explanation of what I did and why, written the way I'd tell a colleague. I use bullet lists for steps, inline `code`, numbers and before/after results (23MB to 1MB), and links to docs or sources inline. They end with a short practical note, not a moral.
+- **Projects:** More neutral. An "Overview" paragraph, then "Key Features" as a numbered list with bold lead-ins. They stay brief and factual.
+- **Formatting:** `##` headings (not `###`) that name the topic plainly ("Animations", "Guide", "Conclusion"). Blockquotes for pulled quotes, bold for emphasis in running text, and links through the site's Anchor component.
+- **Avoid:** Polished, symmetrical "writerly" constructions, tidy aphoristic endings, and corporate or marketing phrasing. Typos and loose punctuation in his drafts should be flagged, but the rhythm and word choices should stay as they are.
+
 ## Writing styles
 
 Avoid the following writing styles:
@@ -14,25 +33,3 @@ Avoid the following writing styles:
 10. Label-first framing e.g. The fucking left column of this table.
 
 Prose stripped of confidence, rhythm and opinion is worse than the tics. The skill keeps certainty that has evidence behind it, first-person judgment, varied sentence length, digression and the author's own habits. It does not compress what remains: a rewrite that is shorter and harder to parse fails entries 53 to 56.
-
-## Michael's voice
-
-When editing a post, keep his sentences and make the smallest change that fixes the issue. Do not rewrite paragraphs. Add a clause or a parenthetical rather than replacing his phrasing.
-
-- **Person and tone:** First person, conversational and candid. He says what he thinks ("I'm kind of tired of it", "Oops, I did it", "Can't complain about free gigs!"). Mild swearing is fine, sometimes starred out (f\*\*\*ing). He is Irish, so Hiberno-English turns of phrase appear ("it'll be grand, sure", "a right laugh"). British/Irish spelling: colour, organise, recognisable, summarise.
-- **Openings:** He starts with the situation or the confession and gets to the point in the first sentence or two ("I finally sat down to tackle...", "Oops, I did it.", "It's coming up on 2 years since...").
-- **Sentences:** Long, comma-chained sentences with lists of three or four items ("finding jobs, finding accommodation, finding friends, and fitting into the community"). These are broken up by short asides, exclamation marks (sometimes "!!!") and the occasional one-line paragraph. Light, self-deprecating humour ("my body was in bits and pieces", "Not having to take vitamin D in the winter has been a nice side effect too!").
-- **Technical posts:** Plain explanation of what he did and why, written the way he'd tell a colleague. He uses bullet lists for steps, inline `code`, numbers and before/after results (23MB to 1MB), and links to docs or sources inline. They end with a short practical note, not a moral.
-- **Opinion posts:** He weaves in quotes, stats and links as he goes, then gives his own view. He admits when he has no neat conclusion ("I don't have a nice takeaway lesson from this post").
-- **Reflective posts:** Honest about his own flaws, with a concrete small anecdote (the climbing gym) carrying the point.
-- **Creative pieces:** The lyric essay is the exception. It uses deliberate end-rhyme and italics, and should be left alone.
-- **Projects:** More neutral. An "Overview" paragraph, then "Key Features" as a numbered list with bold lead-ins. They stay brief and factual.
-- **Formatting:** `##` headings (not `###`) that name the topic plainly ("Animations", "Guide", "Conclusion"). Blockquotes for pulled quotes, bold for emphasis in running text, and links through the site's Anchor component.
-- **Avoid:** Polished, symmetrical "writerly" constructions, tidy aphoristic endings, and corporate or marketing phrasing. Typos and loose punctuation in his drafts should be flagged, but his rhythm and word choices should stay as they are.
-
-## Coding style
-
-- Prefer fewer, high-signal tests. Tautological tests are harmful.
-- Avoid Overly Defensive Code. Validate at API/external boundaries; Fix data at the source instead of guarding every usage.
-- Avoid storing state that can be derived from other state — it can drift and become out of sync over time. Compute it instead.
-- File naming: All newly created files must use lowercase kebab-case (e.g., user-profile.tsx, error-boundary.tsx, api-client.ts).

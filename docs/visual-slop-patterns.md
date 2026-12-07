@@ -1,10 +1,12 @@
-# Visual slop patterns (V1–V9)
+# Visual slop patterns (V1–V13)
 
-The surface layer. These are the signals every designer on X now lists — easiest to detect, easiest to swap, and therefore the *shortest-lived* as anti-slop criteria. The next training cycle will shift them. Use them for same-day detection, but never stop the audit here: a design that fixes V1–V9 and still exhibits S or C patterns is still slop.
+The test behind every entry is the motivated move: an element earns its place only if it orients the user, communicates a state, or reduces friction. If it exists to announce that its author knew how to make it, delete it.
 
-Entries use five fields: **Signal** (what you actually see on screen), **Why it reads as slop** (the root cause), **Remediation** (the direction when avoiding the pattern), **When it's not slop** (the conditions under which this pattern is *not* slop — check this gate *before* flagging in audit mode), and **How to keep it tasteful** (positive direction for the tasteful variant, used in generation mode).
+The surface layer. These are the signals every designer on X now lists — easiest to detect, easiest to swap, and therefore the _shortest-lived_ as anti-slop criteria. The next training cycle will shift them. Use them for same-day detection, but never stop the audit here: a design that fixes V1–V13 and still exhibits S or C patterns is still slop.
 
-**All entries in this file are tagged `execution-sensitive`:** each V-pattern has a tasteful variant. The "How to keep it tasteful" line makes this catalog a generation handbook as well as a slop-detection list. Counterpart files: `structural-patterns.md` (also `execution-sensitive`), `conceptual-patterns.md` (tagged `always-slop` — those patterns have no tasteful variant).
+Entries use five fields: **Signal** (what you actually see on screen), **Why it reads as slop** (the root cause), **Remediation** (the direction when avoiding the pattern), **When it's not slop** (the conditions under which this pattern is _not_ slop — check this gate _before_ flagging in audit mode), and **How to keep it tasteful** (positive direction for the tasteful variant, used in generation mode).
+
+**All entries in this file are tagged `execution-sensitive`:** each V-pattern has a tasteful variant. The "How to keep it tasteful" line makes this catalog a generation handbook as well as a slop-detection list. Counterpart files: `structural-slop-patterns.md` (also `execution-sensitive`), `conceptual-slop-patterns.md` (tagged `always-slop` — those patterns have no tasteful variant).
 
 ---
 
@@ -16,9 +18,9 @@ Why it reads as slop: Tailwind's `bg-indigo-500` default and shadcn's `primary` 
 
 Remediation: do not just swap the hue (that produces green slop). Ask whether color here carries meaning. If yes, define a semantic palette (success / warning / brand / surface). If no, remove the gradient entirely — most of these pages are better with a flat surface.
 
-When it's not slop: when the brand genuinely *is* purple/indigo (Figma, Linear, Stripe have used purple meaningfully) or when the gradient encodes a specific product state — the slop is purple-as-default, not purple as a real choice.
+When it's not slop: when the brand genuinely _is_ purple/indigo (Figma, Linear, Stripe have used purple meaningfully) or when the gradient encodes a specific product state — the slop is purple-as-default, not purple as a real choice.
 
-How to keep it tasteful: anchor the gradient in two specific hues that *mean* something (a state transition, a brand moment), use it in ONE load-bearing location (the primary CTA, not the whole hero), and surround it with neutral so the gradient reads as deliberate rather than as decoration.
+How to keep it tasteful: anchor the gradient in two specific hues that _mean_ something (a state transition, a brand moment), use it in ONE load-bearing location (the primary CTA, not the whole hero), and surround it with neutral so the gradient reads as deliberate rather than as decoration.
 
 ---
 
@@ -42,11 +44,11 @@ Signal: the H1 is a heavy sans (Inter Black, Space Grotesk Bold) with a linear g
 
 Why it reads as slop: this single combination appears in roughly every v0/Lovable hero generation in 2025–2026. It is a visual handshake that says "AI-generated SaaS."
 
-Remediation: a hero headline earns emphasis through the *claim* it makes, not through gradient text. Set the headline in a flat color with strong hierarchy. If a type treatment is needed, try size/weight contrast, a real display face, or selective italic — anything other than gradient fill.
+Remediation: a hero headline earns emphasis through the _claim_ it makes, not through gradient text. Set the headline in a flat color with strong hierarchy. If a type treatment is needed, try size/weight contrast, a real display face, or selective italic — anything other than gradient fill.
 
 When it's not slop: a single moment of gradient text — a brand mark, a one-word emphasis inside an otherwise flat headline — is fine; the slop is gradient as the entire H1 treatment.
 
-How to keep it tasteful: limit the gradient to one word or one phrase inside an otherwise flat H1, use two brand-meaningful colors (not the default violet-to-pink), and tie the treatment to a specific concept — the gradient should be *about* something (a product state, a brand verb), not just decorative emphasis.
+How to keep it tasteful: limit the gradient to one word or one phrase inside an otherwise flat H1, use two brand-meaningful colors (not the default violet-to-pink), and tie the treatment to a specific concept — the gradient should be _about_ something (a product state, a brand verb), not just decorative emphasis.
 
 ---
 
@@ -60,19 +62,19 @@ Remediation: use radius as a signal, not as a default. Buttons and inputs can be
 
 When it's not slop: a deliberately uniform radius system (iOS-style, or a brand decision to be soft everywhere) is fine when the choice is intentional and held across the whole product — the slop is `rounded-2xl` as the unconsidered default.
 
-How to keep it tasteful: commit to a deliberate radius *system* — e.g., 16px for interactive elements, 4px for content containers, square for editorial moments — and apply it consistently across every product surface so the choice reads as a system rather than as a Tailwind default; one exception that breaks the pattern intentionally is the most distinctive move.
+How to keep it tasteful: commit to a deliberate radius _system_ — e.g., 16px for interactive elements, 4px for content containers, square for editorial moments — and apply it consistently across every product surface so the choice reads as a system rather than as a Tailwind default; one exception that breaks the pattern intentionally is the most distinctive move.
 
 ---
 
-## V5 — Unrestyled Lucide / Hero Icons
+## V5 — Icon soup
 
-Signal: every icon on the page is a one-weight outlined stroke icon from Lucide or Heroicons, usually sized 20–24px, all identical treatment, often placed in 48×48 rounded squares.
+Signal: every icon on the page comes from one outlined stroke set at the same weight, usually 20–24px, all identical treatment, often placed in 48×48 rounded squares above feature-card titles.
 
-Why it reads as slop: Lucide ships with shadcn; shadcn ships with most templates; models default to them. The *visual uniformity of stroke weight and style* is the tell, not Lucide itself.
+Why it reads as slop: shadcn ships Lucide, most templates ship shadcn, and models default to them. The _visual uniformity of stroke weight, size and placement_ is the tell, not the library (this repo uses Phosphor, which is fine).
 
 Remediation: decide whether icons are decorative or functional. If decorative, consider a custom pictogram set, duotone, or removing them entirely. If functional, keep them but vary size/weight by role — hero-level icons can be larger and filled, inline icons small and outlined — so they stop reading as a grid of identical stamps.
 
-When it's not slop: distinguish (a) decorative-icon-soup — Lucide-everywhere stamping out three-box grids, 48×48 rounded squares, identical stroke weight — which *is* slop; from (b) functional/semantic icons — status indicators, integration marks, navigation chrome, inline icons in copy, or a custom-drawn in-house family — which are fine and often necessary. Do not globally negate icons; negate the *soup*.
+When it's not slop: distinguish (a) decorative-icon-soup — Lucide-everywhere stamping out three-box grids, 48×48 rounded squares, identical stroke weight — which _is_ slop; from (b) functional/semantic icons — status indicators, integration marks, navigation chrome, inline icons in copy, or a custom-drawn in-house family — which are fine and often necessary. Do not globally negate icons; negate the _soup_.
 
 How to keep it tasteful: either commission an in-house icon family with a distinctive stroke or duotone treatment, or reserve stock icons for functional roles (status, integration marks, nav chrome) and never as decoration in feature grids; size and weight should vary by role — hero-level filled, inline outlined small — not be uniform 24px stamps.
 
@@ -131,3 +133,59 @@ Remediation: use the actual product screenshot. If a custom illustration is need
 When it's not slop: bespoke commissioned illustration, or 3D rendering for a product that genuinely deals in 3D (a CAD tool, a game engine, a 3D modeling app), is fine; the slop is generic AI-rendered 3D clay as filler in a hero that has nothing else to show.
 
 How to keep it tasteful: commission bespoke illustration in a distinctive medium (claymation, isometric line, photographic composite), or limit 3D to products that genuinely deal in 3D space (CAD, game engines, modeling tools); a single weak generic render contaminates the whole page, so if you can't commit to bespoke, use a real product screenshot instead and tell the truth about the visual.
+
+---
+
+## V10 — Monospace eyebrows and tactical furniture
+
+Signal: a tiny, uppercase, letter-spaced monospace label above a heading or card: `01 — OVERVIEW // ACTIVE`, `// SYSTEM STATUS: OPTIMAL`, numbered section prefixes, decorative double slashes on technical headings.
+
+Why it reads as slop: the model is trying to make a generic container look "technical" or "structured". It is cargo-culted decoration; the heading already says what the section is.
+
+Remediation: delete the eyebrow. A section starts with its heading. If the heading alone is unclear, fix the heading.
+
+When it's not slop: monospace for content that is genuinely monospace — terminal output, code, hashes, IDs, booking references, serial numbers, aligned numerals.
+
+How to keep it tasteful: use monospace only on values the user reads character by character, copies, or compares; never as a label above a heading.
+
+---
+
+## V11 — Pulsing badges and fake telemetry
+
+Signal: pulsing green or blue dots, and `ACTIVE`, `VERIFIED`, `LIVE`, `SYNCED`, `SYSTEM READY` pills on things that are always in that state — an `ACTIVE` badge on a profile that is active whenever you are logged in, a `VERIFIED` pill beside an internal logo, a `LIVE` badge on a static page.
+
+Why it reads as slop: training data is full of SaaS landing pages showing simulated dashboards. The badge reports nothing, so it teaches the user to ignore every badge.
+
+Remediation: badges mark exceptional or changing state (`DISCONNECTED`, `ERROR`, `SYNCING (3 left)`). A normal, perpetual state shows nothing. Never animate a badge unless it represents a background process that is running right now.
+
+When it's not slop: a status pill in a list where status differs per row and drives a decision (trip status, payment status); a pulse on a process that is genuinely in flight and stops when it ends.
+
+How to keep it tasteful: show only the non-default value, name the specific state and count, and tie any animation to real work that ends.
+
+---
+
+## V12 — Emoji and icon decoration
+
+Signal: an emoji prefix on headings, nav links, buttons and bullets: `🚀 Fast performance`, `✨ Smart workflows`, `💡 Pro tip`.
+
+Why it reads as slop: models reach for emoji as a zero-dependency stand-in for iconography, and it marks a page as machine-written faster than any other tell.
+
+Remediation: remove them from UI controls and headings. If an action or nav item needs an icon, use the project's one icon set, and only where it adds recognition.
+
+When it's not slop: emoji that are user content (reactions, messages) or a flag glyph that is data.
+
+How to keep it tasteful: no emoji in chrome; icons only on actions the user needs to recognise at a glance.
+
+---
+
+## V13 — The second-order "tasteful AI" look
+
+Signal: warm oatmeal or cream background (`#FBF9F5`), a high-contrast editorial serif (Fraunces, Playfair, Cormorant) paired with a monospace, terracotta, clay or sage accents, decorative `//` on headings.
+
+Why it reads as slop: it is the over-correction to V1. The counter-trend to purple became its own statistical average, so swapping into it is the hue swap that V1 warns about.
+
+Remediation: derive the look from the medium and the audience, not from whatever is currently the anti-slop style. An inventory tracker should not look like a 19th-century apothecary catalogue.
+
+When it's not slop: the brand genuinely is warm and editorial (a hospitality or travel-magazine brand) and the palette and type are a held system, not an applied default.
+
+How to keep it tasteful: take palette and type from the existing brand tokens, give the serif one role, and let the product's own content, not the styling, carry the personality.
